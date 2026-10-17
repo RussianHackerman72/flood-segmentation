@@ -1,0 +1,35 @@
+# Data and run outputs (large, never committed)
+data/
+outputs/
+*.pt
+*.pth
+*.ckpt
+
+# Environment
+.venv/
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Logging
+runs/
+wandb/
+
+# Local tool settings
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

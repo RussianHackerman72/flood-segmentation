@@ -1,0 +1,19 @@
+# Core dependencies (versions pinned from a clean install on 2026-10-17).
+# torch and torchvision are NOT listed here: install them first with the build
+# that matches the machine (see CODE_ROADMAP.md §2.2), e.g. on a CPU-only laptop:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
+
+segmentation-models-pytorch==0.5.0
+transformers==5.20.1
+rasterio==1.4.4
+numpy==2.4.6
+pandas==3.0.6
+albumentations==2.0.8
+torchmetrics==1.9.0
+scikit-image==0.26.0
+matplotlib==3.11.2
+tensorboard==2.21.0
+pyyaml==6.0.3
+tqdm==4.70.1
+pytest==9.1.1
+ipykernel==7.4.0

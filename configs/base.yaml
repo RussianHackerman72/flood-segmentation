@@ -1,0 +1,41 @@
+# Shared defaults. Experiment YAMLs in configs/experiments/ override only what they change.
+seed: 42
+device: auto              # auto | cpu | cuda | mps
+cpu_threads: null         # null = torch default
+
+data:
+  root: data/dev          # data/dev | data/work | data/full
+  inputs: s1              # s1 | s2 | s1s2
+  s2_bands: [B2, B3, B4, B8]
+  stats: data/processed/norm_stats_dev.json
+  sar_clip: [-30.0, 5.0]
+  crop_size: 256          # null = full 512x512
+  subset: null            # int = use first N chips per split
+
+loader:
+  batch_size: 4
+  num_workers: 2
+
+model:
+  arch: unet              # unet | deeplabv3plus | segformer
+  encoder: resnet34       # segformer: mit_b0 / mit_b1
+  pretrained: imagenet
+
+loss:
+  bce_weight: 0.5
+  dice_weight: 0.5
+  ignore_index: -1
+
+train:
+  epochs: 40
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  scheduler: cosine       # cosine | plateau
+  early_stopping_patience: 8
+  amp: auto               # on only if CUDA
+
+logging:
+  backend: tensorboard    # tensorboard | wandb
+  out_root: outputs
+  log_images_every: 5

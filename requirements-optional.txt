@@ -1,0 +1,5 @@
+# Optional extras, install only when the phase needs them.
+earthengine-api   # Phase 7: Indonesia case study
+geemap            # Phase 7: interactive GEE maps
+gradio            # Phase 8: demo app
+wandb             # if preferred over TensorBoard
