@@ -1,6 +1,7 @@
 # Data and run outputs (large, never committed)
-data/
-outputs/
+# (anchored with / so src/data/ is still tracked)
+/data/
+/outputs/
 *.pt
 *.pth
 *.ckpt
