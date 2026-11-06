@@ -1,0 +1,54 @@
+import torch
+from torch.utils.data import DataLoader
+
+from src.data.dataset import Sen1Floods11Dataset
+from src.data.stats import load_stats
+from src.data.transforms import build_eval_transforms, build_train_transforms
+from src.utils.paths import resolve_path
+
+
+def build_datasets(cfg: dict, splits: tuple[str, ...] = ("train", "valid", "test")) -> dict[str, Sen1Floods11Dataset]:
+    """One dataset per split; augmentation only on train. Stats are loaded once and shared."""
+    data = cfg["data"]
+    stats = load_stats(resolve_path(data["stats"]))
+    datasets = {}
+    for split in splits:
+        transform = build_train_transforms(cfg) if split == "train" else build_eval_transforms(cfg)
+        datasets[split] = Sen1Floods11Dataset(
+            root=resolve_path(data["root"]),
+            split=split,
+            inputs=data["inputs"],
+            s2_bands=data.get("s2_bands"),
+            stats=stats,
+            transform=transform,
+            subset=data.get("subset"),
+            sar_clip=data.get("sar_clip"),
+            s2_clip=data.get("s2_clip"),
+        )
+    return datasets
+
+
+def build_dataloaders(cfg: dict, device: torch.device | None = None) -> tuple[DataLoader, DataLoader, DataLoader]:
+    """(train, valid, test) loaders. Train is shuffled; eval loaders keep a fixed order."""
+    datasets = build_datasets(cfg)
+    loader_cfg = cfg["loader"]
+    batch_size = loader_cfg["batch_size"]
+    workers = loader_cfg.get("num_workers", 0)
+    common = {
+        "num_workers": workers,
+        "pin_memory": device is not None and device.type == "cuda",
+        "persistent_workers": workers > 0,
+    }
+    generator = torch.Generator().manual_seed(cfg.get("seed", 0))
+
+    train = DataLoader(
+        datasets["train"],
+        batch_size=batch_size,
+        shuffle=True,
+        drop_last=len(datasets["train"]) > batch_size,  # avoid a 1-sample last batch, but never drop everything
+        generator=generator,
+        **common,
+    )
+    valid = DataLoader(datasets["valid"], batch_size=batch_size, shuffle=False, **common)
+    test = DataLoader(datasets["test"], batch_size=batch_size, shuffle=False, **common)
+    return train, valid, test

@@ -40,6 +40,14 @@ def test_base_config_loads_on_its_own():
         assert key in cfg
 
 
+def test_resolve_path_is_relative_to_repo_root(tmp_path):
+    from src.utils.paths import DATA_ROOT, REPO_ROOT, resolve_path
+
+    assert resolve_path("configs/base.yaml") == REPO_ROOT / "configs" / "base.yaml"
+    assert resolve_path("data/dev") == DATA_ROOT / "dev"
+    assert resolve_path(tmp_path) == tmp_path
+
+
 def test_save_config_round_trip(tmp_path):
     cfg = load_config(BASE_CONFIG)
     out = save_config(cfg, tmp_path / "run")

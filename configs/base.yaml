@@ -9,6 +9,7 @@ data:
   s2_bands: [B2, B3, B4, B8]
   stats: data/processed/norm_stats_dev.json
   sar_clip: [-30.0, 5.0]
+  s2_clip: null           # e.g. [0, 10000] to cap bright clouds
   crop_size: 256          # null = full 512x512
   subset: null            # int = use first N chips per split
 
