@@ -33,7 +33,7 @@ train:
   weight_decay: 1.0e-4
   optimizer: adamw
   scheduler: cosine       # cosine | plateau
-  early_stopping_patience: 8
+  early_stopping_patience: 12  # val IoU on ~30 chips is noisy (±0.03/epoch); 8 stopped E1 too early
   amp: auto               # on only if CUDA
 
 logging:

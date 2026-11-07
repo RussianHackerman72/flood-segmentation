@@ -1,0 +1,13 @@
+# Phase 4 development run: U-Net on S1 using the small dev tier (checks the training code end to end).
+name: dev_unet_s1
+data:
+  root: data/dev
+  inputs: s1
+  stats: data/processed/norm_stats_dev.json
+model:
+  arch: unet
+  encoder: resnet34
+  pretrained: imagenet
+train:
+  epochs: 15
+  early_stopping_patience: 6

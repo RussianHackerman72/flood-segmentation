@@ -28,9 +28,14 @@ def build_datasets(cfg: dict, splits: tuple[str, ...] = ("train", "valid", "test
     return datasets
 
 
-def build_dataloaders(cfg: dict, device: torch.device | None = None) -> tuple[DataLoader, DataLoader, DataLoader]:
-    """(train, valid, test) loaders. Train is shuffled; eval loaders keep a fixed order."""
-    datasets = build_datasets(cfg)
+def build_dataloaders(
+    cfg: dict, device: torch.device | None = None, splits: tuple[str, ...] = ("train", "valid", "test")
+) -> tuple[DataLoader, ...]:
+    """One loader per requested split, in the order given. Train is shuffled; others keep a fixed order.
+
+    Training asks only for ("train", "valid") so the test split is never touched while fitting.
+    """
+    datasets = build_datasets(cfg, splits)
     loader_cfg = cfg["loader"]
     batch_size = loader_cfg["batch_size"]
     workers = loader_cfg.get("num_workers", 0)
@@ -41,14 +46,18 @@ def build_dataloaders(cfg: dict, device: torch.device | None = None) -> tuple[Da
     }
     generator = torch.Generator().manual_seed(cfg.get("seed", 0))
 
-    train = DataLoader(
-        datasets["train"],
-        batch_size=batch_size,
-        shuffle=True,
-        drop_last=len(datasets["train"]) > batch_size,  # avoid a 1-sample last batch, but never drop everything
-        generator=generator,
-        **common,
-    )
-    valid = DataLoader(datasets["valid"], batch_size=batch_size, shuffle=False, **common)
-    test = DataLoader(datasets["test"], batch_size=batch_size, shuffle=False, **common)
-    return train, valid, test
+    loaders = []
+    for split in splits:
+        ds = datasets[split]
+        if split == "train":
+            loaders.append(DataLoader(
+                ds,
+                batch_size=batch_size,
+                shuffle=True,
+                drop_last=len(ds) > batch_size,  # avoid a 1-sample last batch, but never drop everything
+                generator=generator,
+                **common,
+            ))
+        else:
+            loaders.append(DataLoader(ds, batch_size=batch_size, shuffle=False, **common))
+    return tuple(loaders)

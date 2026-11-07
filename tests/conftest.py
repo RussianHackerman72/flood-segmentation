@@ -20,8 +20,9 @@ def write_tif(path, arr, nodata=None):
         dst.write(arr)
 
 
-def make_tier(root, splits: dict[str, list[str]], with_s2: bool = True, seed: int = 0):
+def make_tier(root, splits: dict[str, list[str]], with_s2: bool = True, seed: int = 0, size: int = SIZE):
     """Write a tiny tier in the exact layout fetch_subset.py produces."""
+    SIZE = size  # noqa: N806 (shadows the module default for this call)
     rng = np.random.default_rng(seed)
     (root / "splits").mkdir(parents=True, exist_ok=True)
     for split, chip_ids in splits.items():
