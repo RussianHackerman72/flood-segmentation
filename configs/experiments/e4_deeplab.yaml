@@ -1,0 +1,12 @@
+# E4 (RQ2): DeepLabV3+ / ResNet34 on the best input from E1-E3, hand labels, working tier.
+# Set data.inputs once E1-E3 are done: the input with the best mean VALID IoU across seeds
+# (never choose on test). Until then "TBD" makes training fail immediately.
+name: e4_deeplab
+data:
+  root: data/work
+  inputs: s1s2   # chosen 2026-11-08 on mean VALID IoU over 3 seeds: s1s2 0.775, s2 0.769, s1 0.592
+  stats: data/processed/norm_stats_work.json
+model:
+  arch: deeplabv3plus
+  encoder: resnet34
+  pretrained: imagenet

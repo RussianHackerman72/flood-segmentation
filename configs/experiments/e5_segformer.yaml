@@ -1,0 +1,12 @@
+# E5 (RQ2): SegFormer (MiT-B0 encoder) on the best input from E1-E3, hand labels, working tier.
+# Set data.inputs once E1-E3 are done (best mean VALID IoU across seeds). Same optimizer,
+# LR and schedule as the CNNs so the comparison stays controlled.
+name: e5_segformer
+data:
+  root: data/work
+  inputs: s1s2   # chosen 2026-11-08 on mean VALID IoU over 3 seeds: s1s2 0.775, s2 0.769, s1 0.592
+  stats: data/processed/norm_stats_work.json
+model:
+  arch: segformer
+  encoder: mit_b0
+  pretrained: imagenet

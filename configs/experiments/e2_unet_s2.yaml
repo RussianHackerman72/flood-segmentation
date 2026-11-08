@@ -1,0 +1,10 @@
+# E2 (RQ1): U-Net / ResNet34, Sentinel-2 only (B2, B3, B4, B8), hand labels, working tier.
+name: e2_unet_s2
+data:
+  root: data/work
+  inputs: s2
+  stats: data/processed/norm_stats_work.json
+model:
+  arch: unet
+  encoder: resnet34
+  pretrained: imagenet

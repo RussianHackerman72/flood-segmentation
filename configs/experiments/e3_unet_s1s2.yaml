@@ -1,0 +1,10 @@
+# E3 (RQ1): U-Net / ResNet34, S1 + S2 early fusion (6 channels), hand labels, working tier.
+name: e3_unet_s1s2
+data:
+  root: data/work
+  inputs: s1s2
+  stats: data/processed/norm_stats_work.json
+model:
+  arch: unet
+  encoder: resnet34
+  pretrained: imagenet

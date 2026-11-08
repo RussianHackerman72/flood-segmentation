@@ -1,0 +1,6 @@
+# Google Colab: only what Colab doesn't already ship. Keep Colab's own CUDA torch,
+# numpy, pandas, matplotlib, tensorboard, pyyaml, scikit-image, tqdm.
+# Versions match requirements.txt.
+segmentation-models-pytorch==0.5.0
+albumentations==2.0.8
+rasterio==1.4.4
