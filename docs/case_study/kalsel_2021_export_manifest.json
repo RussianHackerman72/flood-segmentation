@@ -1,0 +1,98 @@
+{
+  "event": "kalsel_2021",
+  "bbox": [
+    114.47,
+    -3.62,
+    114.92,
+    -3.17
+  ],
+  "crs": "EPSG:4326",
+  "scale_m": 10,
+  "crs_transform": [
+    8.983111749910169e-05,
+    0.0,
+    114.47,
+    0.0,
+    -8.983111749910169e-05,
+    -3.17
+  ],
+  "orbit": "DESCENDING",
+  "drive_folder": "flood-seg-kalsel-2021",
+  "created": "2026-12-06T23:25:16",
+  "dry_run": false,
+  "images": [
+    {
+      "file": "kalsel_2021_before_s1.tif",
+      "phase": "before",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-01-08T22:00",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 105,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalsel_2021_during_s1.tif",
+      "phase": "during",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-01-20T22:00",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 105,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalsel_2021_receding_s1.tif",
+      "phase": "receding",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-02-01T21:59",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 105,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalsel_2021_after_s1.tif",
+      "phase": "after",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-02-25T21:59",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 105,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalsel_2021_after_s2.tif",
+      "phase": "after",
+      "kind": "s2",
+      "task_id": null,
+      "acq_time": "2021-02-24T02:49",
+      "n_parts": 4,
+      "CLOUDY_PIXEL_PERCENTAGE": 55.041,
+      "coverage": 1,
+      "aoi_cloud_frac": 0.4449262121340255
+    },
+    {
+      "file": "kalsel_2021_after_s2cloud.tif",
+      "phase": "after",
+      "kind": "s2cloud",
+      "task_id": null,
+      "acq_time": "2021-02-24T02:49"
+    },
+    {
+      "file": "kalsel_2021_jrc.tif",
+      "phase": null,
+      "kind": "jrc",
+      "task_id": null,
+      "source": "JRC/GSW1_4/GlobalSurfaceWater",
+      "rule": "seasonality == 12"
+    }
+  ],
+  "notes": [
+    "before_s2 (10 Jan) dropped: it covered 1% of the box"
+  ]
+}

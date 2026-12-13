@@ -1,0 +1,199 @@
+# Indonesian flood events for the Phase 7 case study.
+#
+# Per event:
+#   bbox     [lon_min, lat_min, lon_max, lat_max] in degrees (EPSG:4326)
+#   orbit    ASCENDING | DESCENDING: before and during must come from the same
+#            direction, or the look geometry changes and "new water" is partly artefact
+#   relative_orbit  optional; pins one track so before/during share the exact geometry.
+#            Leave null, run `--list`, then fill it in.
+#   windows  ordered phases, each a date window [start, end) plus a target date; the
+#            export takes the acquisition closest to the target inside the window.
+#            Dates are UTC (what Earth Engine filters on). Indonesia (WIB) is UTC+7, so a
+#            22:17 UTC pass is 05:17 local time the NEXT day.
+#            Phase names go into file names: lowercase letters/digits only.
+#   verified true = dates and bbox checked against BNPB / news reports
+#
+# Case-study settings (scripts/run_case_study.py, the website):
+#   timezone      {name, utc_offset} for local dates on figures and tables
+#   baseline      the phase that counts as "dry" for new-water areas
+#   changes       {name: [from_phase, to_phase]} flood change maps to build
+#   phase_labels  display names; markers: dated lines on the timeline (only checked dates)
+#
+# Sen1Floods11 S1 chips are GEE COPERNICUS/S1_GRD at 10 m in EPSG:4326, so the
+# exports below use the same collection, scale and CRS.
+
+defaults:
+  scale_m: 10
+  crs: EPSG:4326
+  drive_folder: flood-seg-indonesia
+  s2_max_cloud: 60          # scene-level CLOUDY_PIXEL_PERCENTAGE filter for the optional S2 export
+
+events:
+  jakarta_2020:
+    description: >-
+      Greater Jakarta New Year flood. Extreme rain on the night of 31 Dec 2019 flooded
+      Jakarta, Bekasi and Tangerang on 1 Jan 2020; most water receded within days.
+      Mostly urban, so expect SAR to under-detect (double bounce off buildings).
+    bbox: [106.65, -6.40, 107.10, -6.05]
+    orbit: DESCENDING
+    relative_orbit: null
+    windows:
+      before: {start: 2019-12-01, end: 2019-12-31, target: 2019-12-25}
+      during: {start: 2020-01-01, end: 2020-01-08, target: 2020-01-02}
+      after:  {start: 2020-01-15, end: 2020-02-15, target: 2020-01-25}
+    verified: false
+
+  demak_2024:
+    description: >-
+      Demak (Central Java) floods from two breaches of the Wulan river embankment, on
+      8 Feb 2024 (after heavy rain from 5 Feb) and 17 Mar 2024 (Kompas). Each wave lasted
+      roughly two weeks; there was no flooding in the area beforehand. Worst hit:
+      Karanganyar (the breach site, up to 3 m in residential areas), Gajah, Wonosalam,
+      Dempet, Demak, Guntur, Karangawen, Karangtengah, Kebonagung, Mranggen and Sayung
+      (coastal, river runoff plus tidal backflow). Flat paddy land suits SAR well, but
+      flooded rice fields also read as water, so seasonal farm changes add some noise.
+    # all of Demak Regency (FAO GAUL bounds 110.469..110.832 E, 7.140..6.708 S) plus the
+    # Kudus bank of the Wulan, which forms the regency's eastern border
+    bbox: [110.45, -7.15, 110.90, -6.70]
+    orbit: DESCENDING
+    relative_orbit: 76      # from --list on 2026-12-05: every 2024 pass over the regency, 100% coverage
+    drive_folder: flood-seg-demak-2024-v2   # the first export (smaller box) is in flood-seg-indonesia
+    windows:                # passes at 22:17 UTC = 05:17 WIB the next day
+      before:   {start: 2024-01-01, end: 2024-02-05, target: 2024-01-28}  # 28 Jan WIB, before the 5 Feb rain
+      during:   {start: 2024-02-08, end: 2024-02-15, target: 2024-02-09}  # 9 Feb WIB, ~1 day after breach 1
+      receding: {start: 2024-02-16, end: 2024-02-28, target: 2024-02-21}  # 21 Feb WIB, ~13 days after breach 1
+      before2:  {start: 2024-03-08, end: 2024-03-17, target: 2024-03-16}  # 16 Mar WIB, day before breach 2
+      during2:  {start: 2024-03-17, end: 2024-04-01, target: 2024-03-28}  # 28 Mar WIB, ~11 days after breach 2
+      after:    {start: 2024-04-10, end: 2024-05-01, target: 2024-04-21}  # 21 Apr WIB, both waves receded
+    verified: true          # dates from Kompas reports, checked 2026-12-05
+    title: "Demak, Central Java: Wulan river embankment breaches, 2024"
+    short: Demak 2024
+    summary: The Wulan river embankment breached on 8 February and again on 17 March 2024, and each flood
+      lasted about two weeks. We took every Sentinel-1 pass over the regency (track 76, 05:17 local time) and
+      ran the radar-only model on each. The box covers 2,486 km².
+    notes:
+      wave1: New water follows the Wulan river meanders and spreads onto the plain to the south-east and
+        south-west. By 21 Feb, 42 km² was still wet compared with January.
+      wave2: About 186 mm of rain had already flooded the plain before this breach, so only what the
+        breach added counts as new here. Measured against January, 286 km² was still wet 11 days after it.
+      agreement: On land only, the radar and optical models agree with IoU 0.40–0.54, about the radar
+        model's own test score (0.52), while total water shares match closely (5.5% vs 5.1% in February,
+        8.8% vs 8.8% in April).
+    timezone: {name: WIB, utc_offset: 7}
+    baseline: before
+    changes: {wave1: [before, during], wave2: [before2, during2]}
+    susceptibility_waves: {wave1: [during], wave2: [before2, during2]}   # flood dates, each vs baseline
+    phase_labels: {before: Before, during: During wave 1, receding: Receding, before2: Before wave 2,
+                   during2: During wave 2, after: After}
+    markers:
+      - {label: Breach 1, date: 2024-02-08}
+      - {label: Breach 2, date: 2024-03-17}
+
+  kalsel_2021:
+    description: >-
+      South Kalimantan (Kalimantan Selatan) floods of January 2021, widely called the province's worst
+      in decades: prolonged heavy rain, overflowing rivers (Martapura, Riam Kiwa) and a spring tide
+      flooded 11 of its 13 regencies and cities, peaking around 10-19 Jan, with water up to 2-3 m in
+      places. Hardest hit: Banjarmasin, Banjar Regency, Tanah Laut, Banjarbaru and Hulu Sungai Tengah
+      (Wikipedia; ReliefWeb sitrep 4, 21 Jan 2021; IOP EES 1127 012008). Only Sentinel-1A covered the
+      area then (descending tracks 3 and 105, 12-day repeat each); track 105 covers the box fully.
+    # 0.45 deg box (same size as Demak, so the 30 m grid is exactly 1670 cells) centred on the
+    # area where S1 track 105 shows new water between 8 and 20 Jan 2021 (scouted 2026-12-06).
+    # It covers Banjarmasin, Martapura (Banjar) and Banjarbaru and the northern edge of Tanah Laut;
+    # Hulu Sungai Tengah lies ~100 km north-east, outside it.
+    bbox: [114.47, -3.62, 114.92, -3.17]
+    orbit: DESCENDING
+    relative_orbit: 105
+    drive_folder: flood-seg-kalsel-2021
+    windows:                # UTC dates; local time (WITA) is UTC+8
+      before:   {start: 2020-12-30, end: 2021-01-12, target: 2021-01-08}
+      during:   {start: 2021-01-15, end: 2021-01-26, target: 2021-01-20}
+      receding: {start: 2021-01-27, end: 2021-02-07, target: 2021-02-01}
+      after:    {start: 2021-02-08, end: 2021-03-01, target: 2021-02-25}
+    verified: true          # radar-scouted, then checked against reports 2026-12-07: peak 10-19 Jan;
+                            # the 9 Jan pass (06:00 WITA) is just before the reported start
+    title: "South Kalimantan: Barito and Martapura lowland floods, January 2021"
+    short: South Kalimantan 2021
+    summary: The province's worst flood in decades hit 11 of its 13 regencies and cities, peaking around
+      10-19 January 2021, with water up to 2-3 m in places. This box covers three of the hardest-hit areas,
+      Banjarmasin, Martapura (Banjar) and Banjarbaru, where the Martapura and Riam Kiwa rivers overflowed. Only one radar satellite covered the area
+      then, so there is a pass every 12 days (track 105, 06:00 local time); no optical image was clear
+      enough near the flood. The box covers 2,500 km².
+    notes:
+      flood: New water spreads along the Martapura river and over the low ground north-east of
+        Banjarmasin (Kabupaten Banjar), where reports place the overflowing Martapura and Riam Kiwa. The
+        heaviest rain in the CHIRPS series, about 147 mm, fell on 13-15 Jan, between the two radar passes. Already on 9 Jan the plain held 464 km² of water outside permanent water bodies (wet
+        season); by 2 Feb, 120 km² of the new water remained.
+    timezone: {name: WITA, utc_offset: 8}
+    baseline: before
+    changes: {flood: [before, during]}
+    phase_labels: {before: Before, during: During, receding: Receding, after: After}
+    markers:
+      - {label: Flooding begins (reports), date: 2021-01-10}
+
+  kalteng_2021:
+    description: >-
+      Central Kalimantan (Kalimantan Tengah) floods of November 2021 along the Kahayan and Katingan
+      rivers, around Palangka Raya, Pulang Pisau and Katingan. Radar-scouted: S1 track 3 shows new
+      water between the 16 Oct and 21 Nov passes, strongest on the lower Katingan and on the Kahayan
+      south of Palangka Raya; this box covers the Kahayan one. Only Sentinel-1A covered it then.
+    # 0.45 deg box from Palangka Raya down the Kahayan (scouted 2026-12-07)
+    bbox: [113.75, -2.65, 114.20, -2.20]
+    orbit: DESCENDING
+    relative_orbit: 3
+    drive_folder: flood-seg-kalteng-2021
+    windows:                # UTC dates; Central Kalimantan uses WIB (UTC+7)
+      before:   {start: 2021-10-10, end: 2021-10-22, target: 2021-10-16}
+      early:    {start: 2021-11-03, end: 2021-11-15, target: 2021-11-09}
+      during:   {start: 2021-11-15, end: 2021-11-27, target: 2021-11-21}
+      receding: {start: 2021-11-27, end: 2021-12-09, target: 2021-12-03}
+      after:    {start: 2021-12-21, end: 2022-01-02, target: 2021-12-27}
+    verified: false         # radar-scouted; dates to check against reports
+    title: "Central Kalimantan: Kahayan river floods, November 2021"
+    short: Central Kalimantan 2021
+    summary: Floods along the Kahayan and Katingan rivers in November 2021. This box runs from Palangka
+      Raya down the Kahayan, where the radar shows the clearest new water. Only one radar satellite
+      covered the area then (track 3, a pass every 12 days).
+    notes:
+      flood: New water fills a broad band of the Kahayan floodplain and more to the north-east. By 4 Dec
+        about half (53 km²) remained. A cleaner case than Demak, with little rain-ponding on the plain.
+    timezone: {name: WIB, utc_offset: 7}
+    baseline: before
+    changes: {flood: [before, during]}
+    phase_labels: {before: Before, early: Early, during: During, receding: Receding, after: After}
+    markers: []
+
+  kalbar_2021:
+    description: >-
+      West Kalimantan (Kalimantan Barat) floods of October-November 2021 around Sintang, where the
+      Kapuas and Melawi rivers meet. A HARD CASE for radar: the flooding was in narrow river valleys,
+      among buildings and under forest, where water doesn't look dark to SAR. Scouting found only
+      about 3% new dark water near the town between the 27 Sep and 2 Nov passes (track 76).
+    # 0.45 deg box centred on Sintang town and the Kapuas-Melawi confluence (scouted 2026-12-07)
+    bbox: [111.27, -0.16, 111.72, 0.29]
+    orbit: DESCENDING
+    relative_orbit: 76
+    drive_folder: flood-seg-kalbar-2021
+    windows:                # UTC dates; West Kalimantan uses WIB (UTC+7)
+      before:   {start: 2021-09-21, end: 2021-10-03, target: 2021-09-27}
+      early:    {start: 2021-10-15, end: 2021-10-27, target: 2021-10-21}
+      during:   {start: 2021-10-27, end: 2021-11-08, target: 2021-11-02}
+      late:     {start: 2021-11-08, end: 2021-11-20, target: 2021-11-14}
+      after:    {start: 2021-12-02, end: 2021-12-14, target: 2021-12-08}
+    verified: false         # radar-scouted; dates to check against reports
+    hard_case: true         # shown on the site with a warning; radar under-detects here
+    title: "West Kalimantan: Kapuas and Melawi floods at Sintang, Oct-Nov 2021"
+    short: West Kalimantan 2021
+    summary: Floods where the Kapuas and Melawi rivers meet at Sintang, in October and November 2021. This
+      is the hard case. The water sat in narrow valleys, among buildings and under forest, where radar
+      sees little, so expect the maps to show far less flooding than there was.
+    notes:
+      flood: Only patches along the Kapuas and Melawi meanders. Radar picks up open water on the banks
+        and in clearings, but not water under the riverside forest or in Sintang town. The timing still
+        fits a month-long flood. New water peaked around 3-15 Nov (53-56 km²), and by 9 Dec only 14 km²
+        remained.
+    timezone: {name: WIB, utc_offset: 7}
+    baseline: before
+    changes: {flood: [before, during]}
+    phase_labels: {before: Before, early: Early, during: During, late: Late, after: After}
+    markers: []

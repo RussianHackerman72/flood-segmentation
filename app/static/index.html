@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeing floods through clouds: deep learning on Sentinel-1 and Sentinel-2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top">Flood mapping</a>
+  <nav>
+    <a href="#try">Try the model</a>
+    <a href="#upload">Your own image</a>
+    <a href="#results">Results</a>
+    <a href="#demak">Case studies</a>
+    <a href="#risk">Flood risk</a>
+    <a href="#limits">Limits</a>
+  </nav>
+  <span id="status" class="status" title="Model server status">connecting…</span>
+</header>
+
+<main id="top">
+  <!-- ------------------------------------------------------------------ hero -->
+  <section class="hero">
+    <p class="eyebrow">Deep learning project · Sen1Floods11 · Sentinel-1 radar and Sentinel-2 optical</p>
+    <h1>Seeing floods through clouds</h1>
+    <p class="lede">Floods come with rain, and rain comes with clouds, which optical satellites can't see through.
+      Radar can. We trained segmentation networks to map flood water from both kinds of imagery, measured
+      how much each one helps, and then used the radar model on a real flood in Demak, Central Java, in 2024.</p>
+    <div class="tiles">
+      <div class="tile"><span class="tile-num" id="t-s2">–</span><span class="tile-lab">test IoU, optical (E2 U-Net)</span></div>
+      <div class="tile"><span class="tile-num" id="t-s1">–</span><span class="tile-lab">test IoU, radar only (E1 U-Net)</span></div>
+      <div class="tile"><span class="tile-num" id="t-demak">–</span><span class="tile-lab">new flood water, Demak wave 1 (radar)</span></div>
+      <div class="tile"><span class="tile-num" id="t-cloud">–</span><span class="tile-lab">radar dates with no usable optical image</span></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- try it -->
+  <section id="try" class="band">
+    <h2>Try the model on a test chip</h2>
+    <p class="sub">These are the 30 held-out Sen1Floods11 test chips (512 × 512 px, 10 m). None were seen in
+      training. Pick one, choose a model, and the server runs its three-seed ensemble live on the GPU,
+      then scores the result against the hand-drawn label.</p>
+
+    <div class="try-grid">
+      <div class="picker">
+        <div class="filters">
+          <label>Country <select id="f-country"><option value="">All</option></select></label>
+          <label class="check"><input type="checkbox" id="f-s2"> has optical</label>
+          <label>Sort <select id="f-sort">
+            <option value="water">most water</option>
+            <option value="hard">hardest for radar</option>
+            <option value="id">name</option>
+          </select></label>
+        </div>
+        <div id="chip-list" class="chip-list" role="listbox" aria-label="Test chips"></div>
+      </div>
+
+      <div class="workbench">
+        <div class="wb-head">
+          <div>
+            <h3 id="chip-title">Pick a chip</h3>
+            <p class="meta" id="chip-meta"></p>
+          </div>
+          <div class="run">
+            <select id="exp-select" aria-label="Model"></select>
+            <button id="run-btn" class="primary" disabled>Run model</button>
+            <button id="all-btn" disabled title="Run every model on this chip">Compare all</button>
+          </div>
+        </div>
+
+        <div class="panels" id="input-panels">
+          <figure><div class="img-box"><img id="im-vh" alt="Sentinel-1 VH backscatter"></div><figcaption>Radar (S1 VH)</figcaption></figure>
+          <figure><div class="img-box"><img id="im-rgb" alt="Sentinel-2 true colour"><span class="na" id="na-rgb">no optical image</span></div><figcaption>Optical (S2 true colour)</figcaption></figure>
+          <figure><div class="img-box"><img id="im-label" alt="Hand label"></div><figcaption>Hand label (ground truth)</figcaption></figure>
+        </div>
+
+        <div id="pred" class="pred hidden">
+          <div class="panels">
+            <figure><div class="img-box"><img id="im-overlay" alt="Predicted water over radar"></div><figcaption>Predicted water on radar</figcaption></figure>
+            <figure><div class="img-box"><img id="im-prob" alt="Water probability"></div><figcaption>Water probability <span class="ramp" aria-hidden="true"></span></figcaption></figure>
+            <figure><div class="img-box"><img id="im-err" alt="Errors against the label"></div><figcaption>Errors against the label</figcaption></figure>
+          </div>
+          <ul class="legend" aria-label="Error map legend">
+            <li><i style="background:var(--tp)"></i>water, correct</li>
+            <li><i style="background:var(--fp)"></i>false alarm</li>
+            <li><i style="background:var(--fn)"></i>missed water</li>
+            <li><i style="background:var(--tn);border:1px solid var(--grid)"></i>dry, correct</li>
+            <li><i style="background:var(--nodata)"></i>no label</li>
+          </ul>
+          <dl class="scores" id="scores"></dl>
+        </div>
+        <div id="compare" class="compare hidden"></div>
+        <p class="msg" id="try-msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- upload -->
+  <section id="upload">
+    <h2>Map water in your own scene</h2>
+    <p class="sub">Drop a GeoTIFF: <b>2 bands</b> = Sentinel-1 VV and VH in dB (uses E1), <b>13 bands</b> = Sentinel-2 L1C
+      (uses E2). Scenes up to 6,000 px per side are tiled (512 px tiles, 64 px overlap). You get the water
+      area in km² and the mask as a GeoTIFF that opens in QGIS.</p>
+    <div class="up-grid">
+      <div>
+        <label id="drop" class="drop" tabindex="0">
+          <input type="file" id="file" accept=".tif,.tiff" hidden>
+          <span class="drop-main">Drop a .tif here or click to choose</span>
+          <span class="drop-sub">Processed on this laptop; nothing is uploaded to the internet.</span>
+        </label>
+        <button id="sample-btn" class="linkish">or use the Demak sample: radar, 9 Feb 2024, the day after breach 1</button>
+        <dl class="scores" id="up-scores"></dl>
+        <a id="up-dl" class="button hidden" download>Download water mask (GeoTIFF)</a>
+        <p class="msg" id="up-msg" role="status"></p>
+      </div>
+      <div>
+        <div class="compare-view hidden" id="up-view">
+          <img id="up-a" alt="Input scene">
+          <img id="up-b" alt="Predicted water" class="top">
+          <input type="range" min="0" max="100" value="50" class="slider" id="up-slider" aria-label="Before/after slider">
+          <span class="tag left">input</span><span class="tag right">predicted water</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ results -->
+  <section id="results" class="band">
+    <h2>Results on the Sen1Floods11 test set</h2>
+    <p class="sub">Water IoU on the 30 test chips. Each bar is the mean of three seeds, the dots are the
+      individual seeds, and the whisker is ± 1 standard deviation. Models were chosen on validation; test is
+      reported only.</p>
+    <div class="chart-card">
+      <div id="bar-chart" class="chart" role="img" aria-label="Test IoU by experiment"></div>
+      <ul class="legend">
+        <li><i style="background:var(--series-1)"></i>deep learning (3 seeds)</li>
+        <li><i style="background:var(--baseline)"></i>thresholding baseline</li>
+      </ul>
+    </div>
+    <details class="table-view"><summary>Show as a table</summary><div id="results-table"></div></details>
+
+    <div class="cards">
+      <article class="card">
+        <h3>RQ1 · Which input works best?</h3>
+        <p><b>Optical beats radar by a wide margin</b>: +0.255 IoU on test, 95% CI [0.116, 0.392].
+          Adding radar to optical changes nothing measurable (−0.005, CI [−0.029, 0.024]).</p>
+        <p class="note">But the labels exclude cloudy pixels, so the test set only scores optical where it
+          can see. Under monsoon cloud (Demak, below) optical had no usable image at all on 2 of 6 dates.</p>
+      </article>
+      <article class="card">
+        <h3>RQ2 · Which architecture works best?</h3>
+        <p><b>U-Net and SegFormer-B0 tie</b> (difference −0.001, CI [−0.028, 0.024]). Both beat DeepLabV3+
+          by about 0.025. SegFormer is smaller and the most consistent across seeds (± 0.001).</p>
+        <p class="note">Intervals come from a paired bootstrap over test chips (5,000 resamples). With only 30
+          chips, differences under about 0.02 aren't claimed.</p>
+      </article>
+      <article class="card">
+        <h3>Against simple thresholding</h3>
+        <p>On radar, the best thresholding baseline reaches <b id="r-base">–</b> and the radar U-Net
+          <b id="r-e1">–</b>: a modest gain on the hardest input. In the error maps, radar's misses cluster in
+          flooded vegetation and wind-roughened water, where the water doesn't look dark.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------- case studies -->
+  <section id="demak">
+    <div class="case-head">
+      <h2>Case studies</h2>
+      <div class="event-tabs" id="event-tabs" role="tablist" aria-label="Flood event"></div>
+    </div>
+    <h3 class="ev-title" id="ev-title"></h3>
+    <p class="sub" id="ev-summary"></p>
+    <p class="msg err hidden" id="ev-unverified">The dates for this event come from the radar data itself and
+      haven't yet been checked against official reports.</p>
+    <p class="msg warn hidden" id="ev-hard">Hard case: radar is known to miss much of this flood (water under
+      forest, between buildings and in narrow valleys). Read the maps as a lower bound, not the flood extent.</p>
+
+    <div class="chart-card">
+      <h3 class="chart-title">Water outside permanent water bodies, per radar pass (km²)</h3>
+      <div id="water-chart" class="chart" role="img" aria-label="Water extent per radar date"></div>
+      <h3 class="chart-title">Daily rainfall, CHIRPS (mm)</h3>
+      <div id="rain-chart" class="chart short" role="img" aria-label="Daily rainfall"></div>
+      <div class="tooltip hidden" id="tl-tip"></div>
+    </div>
+    <details class="table-view"><summary>Show as a table</summary><div id="demak-table"></div></details>
+
+    <h3 class="h3gap">Explore the maps</h3>
+    <p class="sub">Drag the slider to compare two layers. Scroll or use + / − to zoom, and drag to pan.</p>
+    <div class="map-tools">
+      <label>Left <select id="lay-a"></select></label>
+      <label>Right <select id="lay-b"></select></label>
+      <span class="presets" id="presets"></span>
+    </div>
+    <div class="map-wrap">
+      <div class="compare-view map" id="map-view">
+        <div class="layer"><img id="map-a" alt="Left map layer" draggable="false"></div>
+        <div class="layer top"><img id="map-b" alt="Right map layer" draggable="false"></div>
+        <input type="range" min="0" max="100" value="50" class="slider" id="map-slider" aria-label="Compare slider">
+        <span class="tag left" id="tag-a"></span><span class="tag right" id="tag-b"></span>
+        <div class="zoom-btns"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button></div>
+      </div>
+      <aside class="map-side">
+        <ul class="legend vertical" id="map-legend"></ul>
+        <p class="coords" id="map-coords"></p>
+      </aside>
+    </div>
+
+    <div class="cards" id="change-cards"></div>
+    <div class="two-col">
+      <div>
+        <h3>Agreement with optical (clear pixels)</h3>
+        <div id="agree-table"></div>
+      </div>
+      <div>
+        <h3>Cloud over the optical scenes</h3>
+        <div id="cloud-table"></div>
+        <p class="note" id="cloud-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------- susceptibility -->
+  <section id="risk" class="band">
+    <h2>Predicting where it floods</h2>
+    <p class="sub">The maps above <b>detect</b> water that is already there. This part <b>predicts</b> where flooding is
+      likely, using only things that exist before a flood: elevation, slope, height above the nearest river,
+      distance to the river, land cover, and how often a place has been water since 1984. We trained it only
+      on where <b>wave 1</b> flooded, then checked it against where <b>wave 2</b> flooded five weeks later, in
+      areas the model never trained on.</p>
+    <p class="msg err hidden" id="risk-quick">These numbers come from a 1-minute smoke run. Run
+      <code>python -m src.susceptibility</code>, then <code>python -m app.build_assets</code>, for the real ones.</p>
+    <p class="msg hidden" id="risk-missing">Not run yet: <code>python -m src.susceptibility</code>, then
+      <code>python -m app.build_assets</code>.</p>
+    <div id="risk-body" class="hidden">
+      <div class="tiles three">
+        <div class="tile"><span class="tile-num" id="rk-capture">–</span><span class="tile-lab">of wave-2 flooding fell in the 20% of land rated most at risk (a random map: 20%)</span></div>
+        <div class="tile"><span class="tile-num" id="rk-auc">–</span><span class="tile-lab">AUC predicting wave 2 in held-out areas (0.5 = guessing, 1 = perfect)</span></div>
+        <div class="tile"><span class="tile-num" id="rk-best">–</span><span class="tile-lab">best model</span></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>Trained on wave 1, scored on held-out areas</h3>
+          <div id="risk-table"></div>
+          <p class="note">3-fold spatial cross-validation on 6 × 6 blocks, with a 480 m gap between training and test
+            areas, and mean ± std over folds (CNN: 3 seeds per fold). "Terrain only" drops the water-history layer,
+            to test whether the model just remembers where water has been before.</p>
+          <button id="risk-map-btn">Show the risk map next to wave 2 ↑</button>
+        </div>
+        <div>
+          <h3>What raises the risk (logistic regression)</h3>
+          <div id="risk-coef" class="chart" role="img" aria-label="Feature effects on flood risk"></div>
+          <ul class="legend"><li><i style="background:var(--new)"></i>raises flood risk</li><li><i style="background:var(--series-1)"></i>lowers flood risk</li></ul>
+          <p class="note">The effect of a one-standard-deviation change in each feature, with the others held fixed.
+            The CNN also uses each cell's surroundings, so it has no single weight per feature.</p>
+        </div>
+      </div>
+      <div id="transfer" class="transfer hidden">
+        <h3 class="h3gap">Does it work somewhere else?</h3>
+        <p class="sub">We took the models trained on Demak's first flood, changed nothing, and asked them where
+          each other flood would go. Then we compared the answer with that event's radar flood map. These are places
+          the model has never seen, on another island and in another year.</p>
+        <div class="tiles three">
+          <div class="tile"><span class="tile-num" id="tr-lr">–</span><span class="tile-lab">logistic regression: AUC on the new events (range)</span></div>
+          <div class="tile"><span class="tile-num" id="tr-cnn">–</span><span class="tile-lab">CNN: AUC on the new events (range)</span></div>
+          <div class="tile"><span class="tile-num" id="tr-vs">–</span><span class="tile-lab">AUC within Demak (held-out areas), for comparison</span></div>
+        </div>
+        <div id="transfer-table"></div>
+        <p class="note">AUC 0.5 = guessing. "Top 20%" = share of the event's flooding inside the 20% of land the model
+          rates most at risk (a random map: 20%). Both models use all features, and the CNN is the mean of 3 seeds.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><h3>What this is, and isn't</h3><p>A <b>susceptibility</b> map ranks places by how
+          likely they are to flood when the river overtops. It says nothing about <b>when</b>. Forecasting the
+          timing would also need rain forecasts and river gauges for many events.</p></article>
+        <article class="card"><h3>Labels come from the radar model</h3><p>"Flooded" means the radar model saw new
+          water there (land IoU about 0.5 against optical). Its mistakes become label noise, and wave 2 also
+          includes rain flooding, not only the breach.</p></article>
+        <article class="card"><h3>Two places, two years</h3><p>Two events can't prove that the model works
+          anywhere. Demak is a coastal rice plain; South Kalimantan is a peat and paddy lowland on another
+          island. Doing well on both is encouraging, not a guarantee.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- limits -->
+  <section id="limits">
+    <h2>What this can't tell you</h2>
+    <div class="cards">
+      <article class="card"><h3>No ground truth for the case studies</h3><p>There are no hand labels for Demak or South Kalimantan. The optical
+        model and the NDWI index are references, not truth, and were taken a few days apart from the radar.</p></article>
+      <article class="card"><h3>Flood or rice field?</h3><p>Flooded paddies and rain ponding look like flood water
+        to radar. On 21 April, after both waves, 252 km² more water than in January remained, so "new water"
+        overstates what the breaches alone caused.</p></article>
+      <article class="card"><h3>12-day revisit</h3><p>One orbit passes every 12 days, so the peak of each wave fell
+        between images and the peak extent is underestimated.</p></article>
+      <article class="card"><h3>Cities and small data</h3><p>Radar sees little water among buildings (double bounce),
+        and the models were trained on only 100 chips with none from Indonesia. Test differences under about
+        0.02 IoU aren't meaningful.</p></article>
+    </div>
+    <p class="foot">Data: Sen1Floods11 (Bonafilia et al., 2020), Copernicus Sentinel-1/2 via Google Earth Engine,
+      JRC Global Surface Water, CHIRPS. Models: segmentation_models_pytorch U-Net / DeepLabV3+, SegFormer-B0.
+      API reference: <a href="/api/docs">/api/docs</a>.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+{
+ "event": "kalbar_2021",
+ "title": "West Kalimantan: Kapuas and Melawi floods at Sintang, Oct-Nov 2021",
+ "short": "West Kalimantan 2021",
+ "summary": "Floods where the Kapuas and Melawi rivers meet at Sintang, in October and November 2021. This is the hard case. The water sat in narrow valleys, among buildings and under forest, where radar sees little, so expect the maps to show far less flooding than there was.",
+ "description": "West Kalimantan (Kalimantan Barat) floods of October-November 2021 around Sintang, where the Kapuas and Melawi rivers meet. A HARD CASE for radar: the flooding was in narrow river valleys, among buildings and under forest, where water doesn't look dark to SAR. Scouting found only about 3% new dark water near the town between the 27 Sep and 2 Nov passes (track 76).",
+ "verified": false,
+ "hard_case": true,
+ "bbox": [
+  111.27,
+  -0.16,
+  111.72,
+  0.29
+ ],
+ "timezone": {
+  "name": "WIB",
+  "utc_offset": 7
+ },
+ "baseline": "before",
+ "markers": [],
+ "phases": [
+  "before",
+  "early",
+  "during",
+  "late",
+  "after"
+ ],
+ "phase_labels": {
+  "before": "Before",
+  "early": "Early",
+  "during": "During",
+  "late": "Late",
+  "after": "After"
+ },
+ "notes": {
+  "flood": "Only patches along the Kapuas and Melawi meanders. Radar picks up open water on the banks and in clearings, but not water under the riverside forest or in Sintang town. The timing still fits a month-long flood. New water peaked around 3-15 Nov (53-56 km\u00b2), and by 9 Dec only 14 km\u00b2 remained."
+ },
+ "water_table": [
+  {
+   "phase": "before",
+   "date": "2021-09-28",
+   "water_km2": 83.0012861931744,
+   "water_outside_permanent_km2": 30.14853378916185,
+   "nodata_frac": 0.0,
+   "local_time": "28 Sep 05:15 WIB",
+   "new_vs_before_km2": 0.0,
+   "rain_7d_mm": 72.16,
+   "label": "Before",
+   "acq_time_utc": "2021-09-27T22:15"
+  },
+  {
+   "phase": "early",
+   "date": "2021-10-22",
+   "water_km2": 84.68329751879364,
+   "water_outside_permanent_km2": 32.19243039020851,
+   "nodata_frac": 0.0,
+   "local_time": "22 Oct 05:15 WIB",
+   "new_vs_before_km2": 9.311239298059697,
+   "rain_7d_mm": 151.71,
+   "label": "Early",
+   "acq_time_utc": "2021-10-21T22:15"
+  },
+  {
+   "phase": "during",
+   "date": "2021-11-03",
+   "water_km2": 133.63929786844523,
+   "water_outside_permanent_km2": 80.74743343794549,
+   "nodata_frac": 0.0,
+   "local_time": "03 Nov 05:15 WIB",
+   "new_vs_before_km2": 52.56477511112709,
+   "rain_7d_mm": 133.67,
+   "label": "During",
+   "acq_time_utc": "2021-11-02T22:15"
+  },
+  {
+   "phase": "late",
+   "date": "2021-11-15",
+   "water_km2": 137.1895862264757,
+   "water_outside_permanent_km2": 84.30989442437571,
+   "nodata_frac": 0.0,
+   "local_time": "15 Nov 05:15 WIB",
+   "new_vs_before_km2": 56.369391308317645,
+   "rain_7d_mm": 83.88,
+   "label": "Late",
+   "acq_time_utc": "2021-11-14T22:15"
+  },
+  {
+   "phase": "after",
+   "date": "2021-12-09",
+   "water_km2": 94.48343402363068,
+   "water_outside_permanent_km2": 41.60583751180647,
+   "nodata_frac": 0.0,
+   "local_time": "09 Dec 05:15 WIB",
+   "new_vs_before_km2": 14.152937336135306,
+   "rain_7d_mm": 68.17999999999999,
+   "label": "After",
+   "acq_time_utc": "2021-12-08T22:15"
+  }
+ ],
+ "rainfall": [
+  {
+   "date": "2021-09-15",
+   "rain_mm": 2.73
+  },
+  {
+   "date": "2021-09-16",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2021-09-17",
+   "rain_mm": 8.46
+  },
+  {
+   "date": "2021-09-18",
+   "rain_mm": 17.12
+  },
+  {
+   "date": "2021-09-19",
+   "rain_mm": 0.41
+  },
+  {
+   "date": "2021-09-20",
+   "rain_mm": 17.12
+  },
+  {
+   "date": "2021-09-21",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2021-09-22",
+   "rain_mm": 2.85
+  },
+  {
+   "date": "2021-09-23",
+   "rain_mm": 26.23
+  },
+  {
+   "date": "2021-09-24",
+   "rain_mm": 22.7
+  },
+  {
+   "date": "2021-09-25",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2021-09-26",
+   "rain_mm": 3.16
+  },
+  {
+   "date": "2021-09-27",
+   "rain_mm": 17.22
+  },
+  {
+   "date": "2021-09-28",
+   "rain_mm": 30.91
+  },
+  {
+   "date": "2021-09-29",
+   "rain_mm": 29.59
+  },
+  {
+   "date": "2021-09-30",
+   "rain_mm": 55.83
+  },
+  {
+   "date": "2021-10-01",
+   "rain_mm": 29.27
+  },
+  {
+   "date": "2021-10-02",
+   "rain_mm": 6.61
+  },
+  {
+   "date": "2021-10-03",
+   "rain_mm": 3.46
+  },
+  {
+   "date": "2021-10-04",
+   "rain_mm": 7.46
+  },
+  {
+   "date": "2021-10-05",
+   "rain_mm": 15.2
+  },
+  {
+   "date": "2021-10-06",
+   "rain_mm": 18.1
+  },
+  {
+   "date": "2021-10-07",
+   "rain_mm": 2.62
+  },
+  {
+   "date": "2021-10-08",
+   "rain_mm": 0.25
+  },
+  {
+   "date": "2021-10-09",
+   "rain_mm": 4.42
+  },
+  {
+   "date": "2021-10-10",
+   "rain_mm": 11.42
+  },
+  {
+   "date": "2021-10-11",
+   "rain_mm": 13.05
+  },
+  {
+   "date": "2021-10-12",
+   "rain_mm": 0.01
+  },
+  {
+   "date": "2021-10-13",
+   "rain_mm": 5.13
+  },
+  {
+   "date": "2021-10-14",
+   "rain_mm": 16.6
+  },
+  {
+   "date": "2021-10-15",
+   "rain_mm": 2.2
+  },
+  {
+   "date": "2021-10-16",
+   "rain_mm": 32.37
+  },
+  {
+   "date": "2021-10-17",
+   "rain_mm": 0.82
+  },
+  {
+   "date": "2021-10-18",
+   "rain_mm": 2.4
+  },
+  {
+   "date": "2021-10-19",
+   "rain_mm": 77.55
+  },
+  {
+   "date": "2021-10-20",
+   "rain_mm": 15.71
+  },
+  {
+   "date": "2021-10-21",
+   "rain_mm": 20.66
+  },
+  {
+   "date": "2021-10-22",
+   "rain_mm": 21.81
+  },
+  {
+   "date": "2021-10-23",
+   "rain_mm": 13.13
+  },
+  {
+   "date": "2021-10-24",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2021-10-25",
+   "rain_mm": 9.93
+  },
+  {
+   "date": "2021-10-26",
+   "rain_mm": 25.26
+  },
+  {
+   "date": "2021-10-27",
+   "rain_mm": 43.11
+  },
+  {
+   "date": "2021-10-28",
+   "rain_mm": 11.9
+  },
+  {
+   "date": "2021-10-29",
+   "rain_mm": 19.36
+  },
+  {
+   "date": "2021-10-30",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2021-10-31",
+   "rain_mm": 41.36
+  },
+  {
+   "date": "2021-11-01",
+   "rain_mm": 6.85
+  },
+  {
+   "date": "2021-11-02",
+   "rain_mm": 11.09
+  },
+  {
+   "date": "2021-11-03",
+   "rain_mm": 21.8
+  },
+  {
+   "date": "2021-11-04",
+   "rain_mm": 2.94
+  },
+  {
+   "date": "2021-11-05",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2021-11-06",
+   "rain_mm": 44.14
+  },
+  {
+   "date": "2021-11-07",
+   "rain_mm": 36.92
+  },
+  {
+   "date": "2021-11-08",
+   "rain_mm": 4.96
+  },
+  {
+   "date": "2021-11-09",
+   "rain_mm": 20.52
+  },
+  {
+   "date": "2021-11-10",
+   "rain_mm": 15.52
+  },
+  {
+   "date": "2021-11-11",
+   "rain_mm": 14.22
+  },
+  {
+   "date": "2021-11-12",
+   "rain_mm": 0.03
+  },
+  {
+   "date": "2021-11-13",
+   "rain_mm": 3.16
+  },
+  {
+   "date": "2021-11-14",
+   "rain_mm": 25.47
+  },
+  {
+   "date": "2021-11-15",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2021-11-16",
+   "rain_mm": 8.18
+  },
+  {
+   "date": "2021-11-17",
+   "rain_mm": 2.01
+  },
+  {
+   "date": "2021-11-18",
+   "rain_mm": 12.11
+  },
+  {
+   "date": "2021-11-19",
+   "rain_mm": 19.78
+  },
+  {
+   "date": "2021-11-20",
+   "rain_mm": 0.06
+  },
+  {
+   "date": "2021-11-21",
+   "rain_mm": 3.35
+  },
+  {
+   "date": "2021-11-22",
+   "rain_mm": 12.21
+  },
+  {
+   "date": "2021-11-23",
+   "rain_mm": 14.3
+  },
+  {
+   "date": "2021-11-24",
+   "rain_mm": 4.56
+  },
+  {
+   "date": "2021-11-25",
+   "rain_mm": 1.44
+  },
+  {
+   "date": "2021-11-26",
+   "rain_mm": 5.24
+  },
+  {
+   "date": "2021-11-27",
+   "rain_mm": 7.31
+  },
+  {
+   "date": "2021-11-28",
+   "rain_mm": 2.28
+  },
+  {
+   "date": "2021-11-29",
+   "rain_mm": 1.43
+  },
+  {
+   "date": "2021-11-30",
+   "rain_mm": 1.78
+  },
+  {
+   "date": "2021-12-01",
+   "rain_mm": 3.2
+  },
+  {
+   "date": "2021-12-02",
+   "rain_mm": 1.38
+  },
+  {
+   "date": "2021-12-03",
+   "rain_mm": 17.27
+  },
+  {
+   "date": "2021-12-04",
+   "rain_mm": 3.3
+  },
+  {
+   "date": "2021-12-05",
+   "rain_mm": 30.34
+  },
+  {
+   "date": "2021-12-06",
+   "rain_mm": 8.37
+  },
+  {
+   "date": "2021-12-07",
+   "rain_mm": 2.98
+  },
+  {
+   "date": "2021-12-08",
+   "rain_mm": 4.54
+  },
+  {
+   "date": "2021-12-09",
+   "rain_mm": 13.63
+  },
+  {
+   "date": "2021-12-10",
+   "rain_mm": 9.52
+  },
+  {
+   "date": "2021-12-11",
+   "rain_mm": 5.96
+  },
+  {
+   "date": "2021-12-12",
+   "rain_mm": 14.94
+  },
+  {
+   "date": "2021-12-13",
+   "rain_mm": 22.33
+  },
+  {
+   "date": "2021-12-14",
+   "rain_mm": 9.46
+  },
+  {
+   "date": "2021-12-15",
+   "rain_mm": 9.55
+  },
+  {
+   "date": "2021-12-16",
+   "rain_mm": 5.86
+  },
+  {
+   "date": "2021-12-17",
+   "rain_mm": 9.1
+  },
+  {
+   "date": "2021-12-18",
+   "rain_mm": 2.21
+  },
+  {
+   "date": "2021-12-19",
+   "rain_mm": 15.5
+  }
+ ],
+ "agreement": [
+  {
+   "optical date": "2021-10-23",
+   "radar date": "2021-10-22",
+   "reference": "S2 model (E2)",
+   "scope": "whole box",
+   "iou": 0.6929937399,
+   "precision": 0.8155546803,
+   "recall": 0.8217905158,
+   "valid_frac": 0.5619409883,
+   "radar_water_frac": 0.0414001641,
+   "ref_water_frac": 0.0410860152
+  },
+  {
+   "optical date": "2021-10-23",
+   "radar date": "2021-10-22",
+   "reference": "S2 model (E2)",
+   "scope": "land only",
+   "iou": 0.3689896216,
+   "precision": 0.5626407417,
+   "recall": 0.5173920701,
+   "valid_frac": 0.5462224055,
+   "radar_water_frac": 0.0140896908,
+   "ref_water_frac": 0.0153219087
+  },
+  {
+   "optical date": "2021-10-23",
+   "radar date": "2021-10-22",
+   "reference": "NDWI > 0",
+   "scope": "whole box",
+   "iou": 0.6825563243,
+   "precision": 0.7592372504,
+   "recall": 0.8711035051,
+   "valid_frac": 0.5619409883,
+   "radar_water_frac": 0.0414001641,
+   "ref_water_frac": 0.0360835958
+  },
+  {
+   "optical date": "2021-10-23",
+   "radar date": "2021-10-22",
+   "reference": "NDWI > 0",
+   "scope": "land only",
+   "iou": 0.3512276612,
+   "precision": 0.4680053631,
+   "recall": 0.5846488136,
+   "valid_frac": 0.5462224055,
+   "radar_water_frac": 0.0140896908,
+   "ref_water_frac": 0.0112786526
+  }
+ ],
+ "optical": [
+  {
+   "phase": "early",
+   "acq_time": "2021-10-23T03:07",
+   "cloud_frac": 0.3281178044856163
+  }
+ ],
+ "layers": [
+  {
+   "id": "water_before",
+   "phase": "before",
+   "kind": "water",
+   "file": "assets/kalbar_2021/water_before.png"
+  },
+  {
+   "id": "sar_before",
+   "phase": "before",
+   "kind": "sar",
+   "file": "assets/kalbar_2021/sar_before.jpg"
+  },
+  {
+   "id": "water_early",
+   "phase": "early",
+   "kind": "water",
+   "file": "assets/kalbar_2021/water_early.png"
+  },
+  {
+   "id": "sar_early",
+   "phase": "early",
+   "kind": "sar",
+   "file": "assets/kalbar_2021/sar_early.jpg"
+  },
+  {
+   "id": "rgb_early",
+   "phase": "early",
+   "kind": "optical",
+   "file": "assets/kalbar_2021/rgb_early.jpg"
+  },
+  {
+   "id": "water_during",
+   "phase": "during",
+   "kind": "water",
+   "file": "assets/kalbar_2021/water_during.png"
+  },
+  {
+   "id": "sar_during",
+   "phase": "during",
+   "kind": "sar",
+   "file": "assets/kalbar_2021/sar_during.jpg"
+  },
+  {
+   "id": "water_late",
+   "phase": "late",
+   "kind": "water",
+   "file": "assets/kalbar_2021/water_late.png"
+  },
+  {
+   "id": "sar_late",
+   "phase": "late",
+   "kind": "sar",
+   "file": "assets/kalbar_2021/sar_late.jpg"
+  },
+  {
+   "id": "water_after",
+   "phase": "after",
+   "kind": "water",
+   "file": "assets/kalbar_2021/water_after.png"
+  },
+  {
+   "id": "sar_after",
+   "phase": "after",
+   "kind": "sar",
+   "file": "assets/kalbar_2021/sar_after.jpg"
+  }
+ ],
+ "changes": [
+  {
+   "id": "change_flood",
+   "wave": "flood",
+   "from": "before",
+   "to": "during",
+   "file": "assets/kalbar_2021/change_flood.png",
+   "note": "Only patches along the Kapuas and Melawi meanders. Radar picks up open water on the banks and in clearings, but not water under the riverside forest or in Sintang town. The timing still fits a month-long flood. New water peaked around 3-15 Nov (53-56 km\u00b2), and by 9 Dec only 14 km\u00b2 remained.",
+   "areas_km2": {
+    "permanent / already water": 81.07452275731815,
+    "new flood water": 52.56477511112709,
+    "water receded": 1.9985020684578572
+   },
+   "nodata_km2": 0.0
+  }
+ ],
+ "missing_inputs": [],
+ "transfer": {
+  "layers": [
+   {
+    "id": "susceptibility_cnn",
+    "kind": "susceptibility",
+    "model": "cnn",
+    "text": "Risk predicted from Demak \u00b7 CNN",
+    "file": "assets/kalbar_2021/susceptibility_cnn.png"
+   },
+   {
+    "id": "susceptibility_logreg",
+    "kind": "susceptibility",
+    "model": "logreg",
+    "text": "Risk predicted from Demak \u00b7 logistic regression",
+    "file": "assets/kalbar_2021/susceptibility_logreg.png"
+   }
+  ],
+  "train_event": "demak_2024",
+  "train_wave": "wave1",
+  "test_event": "kalbar_2021",
+  "results": {
+   "all": {
+    "logreg": {
+     "flood": {
+      "auc": {
+       "mean": 0.8975643047390317,
+       "std": 0.0
+      },
+      "ap": {
+       "mean": 0.20797071309558435,
+       "std": 0.0
+      },
+      "capture20": {
+       "mean": 0.8013283740701381,
+       "std": 0.0
+      },
+      "base_rate": {
+       "mean": 0.020938245526332087,
+       "std": 0.0
+      }
+     }
+    },
+    "cnn": {
+     "flood": {
+      "auc": {
+       "mean": 0.872375031646841,
+       "std": 0.01920382972685191
+      },
+      "ap": {
+       "mean": 0.17754500005639964,
+       "std": 0.026429434761337522
+      },
+      "capture20": {
+       "mean": 0.7822765379619789,
+       "std": 0.03173587218056042
+      },
+      "base_rate": {
+       "mean": 0.020938245526332087,
+       "std": 0.0
+      }
+     }
+    }
+   },
+   "terrain_only": {
+    "logreg": {
+     "flood": {
+      "auc": {
+       "mean": 0.9006131818152966,
+       "std": 0.0
+      },
+      "ap": {
+       "mean": 0.2305265248519944,
+       "std": 0.0
+      },
+      "capture20": {
+       "mean": 0.807208643287283,
+       "std": 0.0
+      },
+      "base_rate": {
+       "mean": 0.020938245526332087,
+       "std": 0.0
+      }
+     }
+    },
+    "cnn": {
+     "flood": {
+      "auc": {
+       "mean": 0.8723995333910493,
+       "std": 0.010921235198632596
+      },
+      "ap": {
+       "mean": 0.15733913341976127,
+       "std": 0.01715467622064649
+      },
+      "capture20": {
+       "mean": 0.7773586019600898,
+       "std": 0.05628865591463312
+      },
+      "base_rate": {
+       "mean": 0.020938245526332087,
+       "std": 0.0
+      }
+     }
+    }
+   }
+  },
+  "label_counts": {
+   "flood": {
+    "flooded": 56460,
+    "dry": 2640041
+   }
+  },
+  "seeds_cnn": [
+   0,
+   1,
+   2
+  ]
+ }
+}

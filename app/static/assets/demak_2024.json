@@ -1,0 +1,1139 @@
+{
+ "event": "demak_2024",
+ "title": "Demak, Central Java: Wulan river embankment breaches, 2024",
+ "short": "Demak 2024",
+ "summary": "The Wulan river embankment breached on 8 February and again on 17 March 2024, and each flood lasted about two weeks. We took every Sentinel-1 pass over the regency (track 76, 05:17 local time) and ran the radar-only model on each. The box covers 2,486 km\u00b2.",
+ "description": "Demak (Central Java) floods from two breaches of the Wulan river embankment, on 8 Feb 2024 (after heavy rain from 5 Feb) and 17 Mar 2024 (Kompas). Each wave lasted roughly two weeks; there was no flooding in the area beforehand. Worst hit: Karanganyar (the breach site, up to 3 m in residential areas), Gajah, Wonosalam, Dempet, Demak, Guntur, Karangawen, Karangtengah, Kebonagung, Mranggen and Sayung (coastal, river runoff plus tidal backflow). Flat paddy land suits SAR well, but flooded rice fields also read as water, so seasonal farm changes add some noise.",
+ "verified": true,
+ "hard_case": false,
+ "bbox": [
+  110.45,
+  -7.15,
+  110.9,
+  -6.7
+ ],
+ "timezone": {
+  "name": "WIB",
+  "utc_offset": 7
+ },
+ "baseline": "before",
+ "markers": [
+  {
+   "label": "Breach 1",
+   "date": "2024-02-08"
+  },
+  {
+   "label": "Breach 2",
+   "date": "2024-03-17"
+  }
+ ],
+ "phases": [
+  "before",
+  "during",
+  "receding",
+  "before2",
+  "during2",
+  "after"
+ ],
+ "phase_labels": {
+  "before": "Before",
+  "during": "During wave 1",
+  "receding": "Receding",
+  "before2": "Before wave 2",
+  "during2": "During wave 2",
+  "after": "After"
+ },
+ "notes": {
+  "wave1": "New water follows the Wulan river meanders and spreads onto the plain to the south-east and south-west. By 21 Feb, 42 km\u00b2 was still wet compared with January.",
+  "wave2": "About 186 mm of rain had already flooded the plain before this breach, so only what the breach added counts as new here. Measured against January, 286 km\u00b2 was still wet 11 days after it.",
+  "agreement": "On land only, the radar and optical models agree with IoU 0.40\u20130.54, about the radar model's own test score (0.52), while total water shares match closely (5.5% vs 5.1% in February, 8.8% vs 8.8% in April)."
+ },
+ "water_table": [
+  {
+   "phase": "before",
+   "date": "2024-01-28",
+   "water_km2": 480.79742880039606,
+   "water_outside_permanent_km2": 165.04403892486312,
+   "nodata_frac": 0.0,
+   "local_time": "28 Jan 05:17 WIB",
+   "new_vs_before_km2": 0.0,
+   "rain_7d_mm": 84.77000000000001,
+   "label": "Before",
+   "acq_time_utc": "2024-01-27T22:17"
+  },
+  {
+   "phase": "during",
+   "date": "2024-02-09",
+   "water_km2": 502.9145105535964,
+   "water_outside_permanent_km2": 187.33121223035025,
+   "nodata_frac": 0.0,
+   "local_time": "09 Feb 05:17 WIB",
+   "new_vs_before_km2": 87.89411459826347,
+   "rain_7d_mm": 169.35000000000002,
+   "label": "During wave 1",
+   "acq_time_utc": "2024-02-08T22:17"
+  },
+  {
+   "phase": "receding",
+   "date": "2024-02-21",
+   "water_km2": 437.0557767912773,
+   "water_outside_permanent_km2": 122.95700914550056,
+   "nodata_frac": 0.0,
+   "local_time": "21 Feb 05:17 WIB",
+   "new_vs_before_km2": 42.223336127092566,
+   "rain_7d_mm": 36.27,
+   "label": "Receding",
+   "acq_time_utc": "2024-02-20T22:17"
+  },
+  {
+   "phase": "before2",
+   "date": "2024-03-16",
+   "water_km2": 848.5789398988339,
+   "water_outside_permanent_km2": 532.9617437612474,
+   "nodata_frac": 0.0,
+   "local_time": "16 Mar 05:17 WIB",
+   "new_vs_before_km2": 430.75264419108,
+   "rain_7d_mm": 185.8,
+   "label": "Before wave 2",
+   "acq_time_utc": "2024-03-15T22:17"
+  },
+  {
+   "phase": "during2",
+   "date": "2024-03-28",
+   "water_km2": 686.2990128675318,
+   "water_outside_permanent_km2": 370.5588972989252,
+   "nodata_frac": 0.0,
+   "local_time": "28 Mar 05:17 WIB",
+   "new_vs_before_km2": 286.02612264071263,
+   "rain_7d_mm": 16.63,
+   "label": "During wave 2",
+   "acq_time_utc": "2024-03-27T22:17"
+  },
+  {
+   "phase": "after",
+   "date": "2024-04-21",
+   "water_km2": 649.680245399641,
+   "water_outside_permanent_km2": 334.2910741359059,
+   "nodata_frac": 0.0,
+   "local_time": "21 Apr 05:17 WIB",
+   "new_vs_before_km2": 251.6669434672144,
+   "rain_7d_mm": 53.38,
+   "label": "After",
+   "acq_time_utc": "2024-04-20T22:17"
+  }
+ ],
+ "rainfall": [
+  {
+   "date": "2024-01-15",
+   "rain_mm": 15.37
+  },
+  {
+   "date": "2024-01-16",
+   "rain_mm": 7.98
+  },
+  {
+   "date": "2024-01-17",
+   "rain_mm": 24.98
+  },
+  {
+   "date": "2024-01-18",
+   "rain_mm": 19.65
+  },
+  {
+   "date": "2024-01-19",
+   "rain_mm": 19.47
+  },
+  {
+   "date": "2024-01-20",
+   "rain_mm": 5.51
+  },
+  {
+   "date": "2024-01-21",
+   "rain_mm": 12.74
+  },
+  {
+   "date": "2024-01-22",
+   "rain_mm": 21.75
+  },
+  {
+   "date": "2024-01-23",
+   "rain_mm": 10.5
+  },
+  {
+   "date": "2024-01-24",
+   "rain_mm": 9.34
+  },
+  {
+   "date": "2024-01-25",
+   "rain_mm": 1.02
+  },
+  {
+   "date": "2024-01-26",
+   "rain_mm": 17.69
+  },
+  {
+   "date": "2024-01-27",
+   "rain_mm": 11.73
+  },
+  {
+   "date": "2024-01-28",
+   "rain_mm": 8.96
+  },
+  {
+   "date": "2024-01-29",
+   "rain_mm": 5.34
+  },
+  {
+   "date": "2024-01-30",
+   "rain_mm": 15.26
+  },
+  {
+   "date": "2024-01-31",
+   "rain_mm": 0.86
+  },
+  {
+   "date": "2024-02-01",
+   "rain_mm": 17.04
+  },
+  {
+   "date": "2024-02-02",
+   "rain_mm": 16.47
+  },
+  {
+   "date": "2024-02-03",
+   "rain_mm": 22.84
+  },
+  {
+   "date": "2024-02-04",
+   "rain_mm": 33.39
+  },
+  {
+   "date": "2024-02-05",
+   "rain_mm": 46.05
+  },
+  {
+   "date": "2024-02-06",
+   "rain_mm": 29.11
+  },
+  {
+   "date": "2024-02-07",
+   "rain_mm": 21.49
+  },
+  {
+   "date": "2024-02-08",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2024-02-09",
+   "rain_mm": 7.12
+  },
+  {
+   "date": "2024-02-10",
+   "rain_mm": 33.63
+  },
+  {
+   "date": "2024-02-11",
+   "rain_mm": 13.67
+  },
+  {
+   "date": "2024-02-12",
+   "rain_mm": 0.19
+  },
+  {
+   "date": "2024-02-13",
+   "rain_mm": 9.03
+  },
+  {
+   "date": "2024-02-14",
+   "rain_mm": 6.36
+  },
+  {
+   "date": "2024-02-15",
+   "rain_mm": 6.46
+  },
+  {
+   "date": "2024-02-16",
+   "rain_mm": 0.48
+  },
+  {
+   "date": "2024-02-17",
+   "rain_mm": 8.01
+  },
+  {
+   "date": "2024-02-18",
+   "rain_mm": 3.89
+  },
+  {
+   "date": "2024-02-19",
+   "rain_mm": 4.05
+  },
+  {
+   "date": "2024-02-20",
+   "rain_mm": 7.02
+  },
+  {
+   "date": "2024-02-21",
+   "rain_mm": 9.87
+  },
+  {
+   "date": "2024-02-22",
+   "rain_mm": 4.17
+  },
+  {
+   "date": "2024-02-23",
+   "rain_mm": 11.68
+  },
+  {
+   "date": "2024-02-24",
+   "rain_mm": 8.51
+  },
+  {
+   "date": "2024-02-25",
+   "rain_mm": 8.74
+  },
+  {
+   "date": "2024-02-26",
+   "rain_mm": 12.26
+  },
+  {
+   "date": "2024-02-27",
+   "rain_mm": 11.7
+  },
+  {
+   "date": "2024-02-28",
+   "rain_mm": 11.48
+  },
+  {
+   "date": "2024-02-29",
+   "rain_mm": 1.9
+  },
+  {
+   "date": "2024-03-01",
+   "rain_mm": 7.03
+  },
+  {
+   "date": "2024-03-02",
+   "rain_mm": 7.72
+  },
+  {
+   "date": "2024-03-03",
+   "rain_mm": 2.2
+  },
+  {
+   "date": "2024-03-04",
+   "rain_mm": 7.49
+  },
+  {
+   "date": "2024-03-05",
+   "rain_mm": 13.14
+  },
+  {
+   "date": "2024-03-06",
+   "rain_mm": 5.6
+  },
+  {
+   "date": "2024-03-07",
+   "rain_mm": 11.31
+  },
+  {
+   "date": "2024-03-08",
+   "rain_mm": 16.24
+  },
+  {
+   "date": "2024-03-09",
+   "rain_mm": 29.31
+  },
+  {
+   "date": "2024-03-10",
+   "rain_mm": 19.59
+  },
+  {
+   "date": "2024-03-11",
+   "rain_mm": 17.93
+  },
+  {
+   "date": "2024-03-12",
+   "rain_mm": 24.71
+  },
+  {
+   "date": "2024-03-13",
+   "rain_mm": 39.93
+  },
+  {
+   "date": "2024-03-14",
+   "rain_mm": 36.25
+  },
+  {
+   "date": "2024-03-15",
+   "rain_mm": 18.08
+  },
+  {
+   "date": "2024-03-16",
+   "rain_mm": 7.04
+  },
+  {
+   "date": "2024-03-17",
+   "rain_mm": 8.06
+  },
+  {
+   "date": "2024-03-18",
+   "rain_mm": 7.81
+  },
+  {
+   "date": "2024-03-19",
+   "rain_mm": 0.22
+  },
+  {
+   "date": "2024-03-20",
+   "rain_mm": 0.74
+  },
+  {
+   "date": "2024-03-21",
+   "rain_mm": 3.65
+  },
+  {
+   "date": "2024-03-22",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2024-03-23",
+   "rain_mm": 0.03
+  },
+  {
+   "date": "2024-03-24",
+   "rain_mm": 3.41
+  },
+  {
+   "date": "2024-03-25",
+   "rain_mm": 4.16
+  },
+  {
+   "date": "2024-03-26",
+   "rain_mm": 1.84
+  },
+  {
+   "date": "2024-03-27",
+   "rain_mm": 3.54
+  },
+  {
+   "date": "2024-03-28",
+   "rain_mm": 7.07
+  },
+  {
+   "date": "2024-03-29",
+   "rain_mm": 5.0
+  },
+  {
+   "date": "2024-03-30",
+   "rain_mm": 10.88
+  },
+  {
+   "date": "2024-03-31",
+   "rain_mm": 7.87
+  },
+  {
+   "date": "2024-04-01",
+   "rain_mm": 24.52
+  },
+  {
+   "date": "2024-04-02",
+   "rain_mm": 18.47
+  },
+  {
+   "date": "2024-04-03",
+   "rain_mm": 12.96
+  },
+  {
+   "date": "2024-04-04",
+   "rain_mm": 0.31
+  },
+  {
+   "date": "2024-04-05",
+   "rain_mm": 31.56
+  },
+  {
+   "date": "2024-04-06",
+   "rain_mm": 2.29
+  },
+  {
+   "date": "2024-04-07",
+   "rain_mm": 4.52
+  },
+  {
+   "date": "2024-04-08",
+   "rain_mm": 7.55
+  },
+  {
+   "date": "2024-04-09",
+   "rain_mm": 11.98
+  },
+  {
+   "date": "2024-04-10",
+   "rain_mm": 13.78
+  },
+  {
+   "date": "2024-04-11",
+   "rain_mm": 10.05
+  },
+  {
+   "date": "2024-04-12",
+   "rain_mm": 6.86
+  },
+  {
+   "date": "2024-04-13",
+   "rain_mm": 5.07
+  },
+  {
+   "date": "2024-04-14",
+   "rain_mm": 4.51
+  },
+  {
+   "date": "2024-04-15",
+   "rain_mm": 1.86
+  },
+  {
+   "date": "2024-04-16",
+   "rain_mm": 2.65
+  },
+  {
+   "date": "2024-04-17",
+   "rain_mm": 23.16
+  },
+  {
+   "date": "2024-04-18",
+   "rain_mm": 16.96
+  },
+  {
+   "date": "2024-04-19",
+   "rain_mm": 4.24
+  },
+  {
+   "date": "2024-04-20",
+   "rain_mm": 0.0
+  },
+  {
+   "date": "2024-04-21",
+   "rain_mm": 6.22
+  },
+  {
+   "date": "2024-04-22",
+   "rain_mm": 10.41
+  },
+  {
+   "date": "2024-04-23",
+   "rain_mm": 8.97
+  },
+  {
+   "date": "2024-04-24",
+   "rain_mm": 9.0
+  },
+  {
+   "date": "2024-04-25",
+   "rain_mm": 5.95
+  },
+  {
+   "date": "2024-04-26",
+   "rain_mm": 11.65
+  },
+  {
+   "date": "2024-04-27",
+   "rain_mm": 2.25
+  },
+  {
+   "date": "2024-04-28",
+   "rain_mm": 8.31
+  },
+  {
+   "date": "2024-04-29",
+   "rain_mm": 0.39
+  },
+  {
+   "date": "2024-04-30",
+   "rain_mm": 1.47
+  }
+ ],
+ "agreement": [
+  {
+   "optical date": "2024-02-12",
+   "radar date": "2024-02-09",
+   "reference": "S2 model (E2)",
+   "iou": 0.8060317116,
+   "precision": 0.8814826796,
+   "recall": 0.904000779,
+   "valid_frac": 0.647804192,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-02-12",
+   "radar date": "2024-02-09",
+   "reference": "NDWI > 0",
+   "iou": 0.7547432497,
+   "precision": 0.8564099557,
+   "recall": 0.8640885467,
+   "valid_frac": 0.6478043912,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-02-27",
+   "radar date": "2024-02-21",
+   "reference": "S2 model (E2)",
+   "iou": 0.8116455451,
+   "precision": 0.8973852809,
+   "recall": 0.8946813738,
+   "valid_frac": 0.4676308461,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-02-27",
+   "radar date": "2024-02-21",
+   "reference": "NDWI > 0",
+   "iou": 0.7726860303,
+   "precision": 0.869503116,
+   "recall": 0.8740459676,
+   "valid_frac": 0.4676309656,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-03-23",
+   "radar date": "2024-03-16",
+   "reference": "S2 model (E2)",
+   "iou": 0.6951953549,
+   "precision": 0.780787098,
+   "recall": 0.8637922866,
+   "valid_frac": 0.8618658093,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-03-23",
+   "radar date": "2024-03-16",
+   "reference": "NDWI > 0",
+   "iou": 0.6501896692,
+   "precision": 0.731715091,
+   "recall": 0.8537080714,
+   "valid_frac": 0.8618658093,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-03-23",
+   "radar date": "2024-03-28",
+   "reference": "S2 model (E2)",
+   "iou": 0.6802619585,
+   "precision": 0.8550711121,
+   "recall": 0.7689181388,
+   "valid_frac": 0.8618658093,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-03-23",
+   "radar date": "2024-03-28",
+   "reference": "NDWI > 0",
+   "iou": 0.6494156423,
+   "precision": 0.8088928791,
+   "recall": 0.7671133945,
+   "valid_frac": 0.8618658093,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-04-22",
+   "radar date": "2024-04-21",
+   "reference": "S2 model (E2)",
+   "iou": 0.6027910624,
+   "precision": 0.7508285207,
+   "recall": 0.7535297705,
+   "valid_frac": 0.7163323254,
+   "scope": "whole box"
+  },
+  {
+   "optical date": "2024-04-22",
+   "radar date": "2024-04-21",
+   "reference": "NDWI > 0",
+   "iou": 0.5394617113,
+   "precision": 0.5988043401,
+   "recall": 0.8448050102,
+   "valid_frac": 0.7163324449,
+   "scope": "whole box"
+  }
+ ],
+ "optical": [
+  {
+   "phase": "during",
+   "acq_time": "2024-02-12T02:59",
+   "cloud_frac": 0.3512765128065287
+  },
+  {
+   "phase": "receding",
+   "acq_time": "2024-02-27T02:59",
+   "cloud_frac": 0.5325189382292208
+  },
+  {
+   "phase": "during2",
+   "acq_time": "2024-03-23T02:59",
+   "cloud_frac": 0.13518319583691232
+  },
+  {
+   "phase": "after",
+   "acq_time": "2024-04-22T02:59",
+   "cloud_frac": 0.2826229946193698
+  }
+ ],
+ "layers": [
+  {
+   "id": "water_before",
+   "phase": "before",
+   "kind": "water",
+   "file": "assets/demak_2024/water_before.png"
+  },
+  {
+   "id": "water_during",
+   "phase": "during",
+   "kind": "water",
+   "file": "assets/demak_2024/water_during.png"
+  },
+  {
+   "id": "sar_during",
+   "phase": "during",
+   "kind": "sar",
+   "file": "assets/demak_2024/sar_during.jpg"
+  },
+  {
+   "id": "rgb_during",
+   "phase": "during",
+   "kind": "optical",
+   "file": "assets/demak_2024/rgb_during.jpg"
+  },
+  {
+   "id": "water_receding",
+   "phase": "receding",
+   "kind": "water",
+   "file": "assets/demak_2024/water_receding.png"
+  },
+  {
+   "id": "sar_receding",
+   "phase": "receding",
+   "kind": "sar",
+   "file": "assets/demak_2024/sar_receding.jpg"
+  },
+  {
+   "id": "rgb_receding",
+   "phase": "receding",
+   "kind": "optical",
+   "file": "assets/demak_2024/rgb_receding.jpg"
+  },
+  {
+   "id": "water_before2",
+   "phase": "before2",
+   "kind": "water",
+   "file": "assets/demak_2024/water_before2.png"
+  },
+  {
+   "id": "sar_before2",
+   "phase": "before2",
+   "kind": "sar",
+   "file": "assets/demak_2024/sar_before2.jpg"
+  },
+  {
+   "id": "water_during2",
+   "phase": "during2",
+   "kind": "water",
+   "file": "assets/demak_2024/water_during2.png"
+  },
+  {
+   "id": "sar_during2",
+   "phase": "during2",
+   "kind": "sar",
+   "file": "assets/demak_2024/sar_during2.jpg"
+  },
+  {
+   "id": "water_after",
+   "phase": "after",
+   "kind": "water",
+   "file": "assets/demak_2024/water_after.png"
+  },
+  {
+   "id": "sar_after",
+   "phase": "after",
+   "kind": "sar",
+   "file": "assets/demak_2024/sar_after.jpg"
+  },
+  {
+   "id": "rgb_after",
+   "phase": "after",
+   "kind": "optical",
+   "file": "assets/demak_2024/rgb_after.jpg"
+  }
+ ],
+ "changes": [
+  {
+   "id": "change_wave1",
+   "wave": "wave1",
+   "from": "before",
+   "to": "during",
+   "file": "assets/demak_2024/change_wave1.png",
+   "note": "New water follows the Wulan river meanders and spreads onto the plain to the south-east and south-west. By 21 Feb, 42 km\u00b2 was still wet compared with January.",
+   "areas_km2": {
+    "permanent / already water": 415.02039595533296,
+    "new flood water": 87.89411459826349,
+    "water receded": 66.59727121136791
+   },
+   "nodata_km2": 0.0
+  },
+  {
+   "id": "change_wave2",
+   "wave": "wave2",
+   "from": "before2",
+   "to": "during2",
+   "file": "assets/demak_2024/change_wave2.png",
+   "note": "About 186 mm of rain had already flooded the plain before this breach, so only what the breach added counts as new here. Measured against January, 286 km\u00b2 was still wet 11 days after it.",
+   "areas_km2": {
+    "permanent / already water": 612.346964710227,
+    "new flood water": 73.95204815730456,
+    "water receded": 237.2083949074944
+   },
+   "nodata_km2": 0.0
+  }
+ ],
+ "missing_inputs": [
+  "demak_2024_before_s1.tif"
+ ],
+ "susceptibility": {
+  "layers": [
+   {
+    "id": "susceptibility_cnn",
+    "kind": "susceptibility",
+    "model": "cnn",
+    "text": "Susceptibility \u00b7 CNN",
+    "file": "assets/demak_2024/susceptibility_cnn.png"
+   },
+   {
+    "id": "susceptibility_logreg",
+    "kind": "susceptibility",
+    "model": "logreg",
+    "text": "Susceptibility \u00b7 logistic regression",
+    "file": "assets/demak_2024/susceptibility_logreg.png"
+   }
+  ],
+  "results": {
+   "all": {
+    "logreg": {
+     "wave1_heldout_auc": {
+      "mean": 0.7799664980398165,
+      "std": 0.017214437344525872
+     },
+     "wave1_heldout_ap": {
+      "mean": 0.12694921257312822,
+      "std": 0.020886366597244566
+     },
+     "wave1_heldout_capture20": {
+      "mean": 0.4744562260262008,
+      "std": 0.043137809423796206
+     },
+     "wave1_heldout_base_rate": {
+      "mean": 0.0427358404910513,
+      "std": 0.015420796432220666
+     },
+     "wave2_heldout_auc": {
+      "mean": 0.8427552452572468,
+      "std": 0.018298609363542127
+     },
+     "wave2_heldout_ap": {
+      "mean": 0.532129611617164,
+      "std": 0.018111472965908253
+     },
+     "wave2_heldout_capture20": {
+      "mean": 0.4455679201415362,
+      "std": 0.02933099361385226
+     },
+     "wave2_heldout_base_rate": {
+      "mean": 0.2496384026027955,
+      "std": 0.010879406095668996
+     },
+     "wave2_all_auc": {
+      "mean": 0.8437877361858246,
+      "std": 0.0049288379747222
+     },
+     "wave2_all_ap": {
+      "mean": 0.5312710040067956,
+      "std": 0.007951006948589218
+     },
+     "wave2_all_capture20": {
+      "mean": 0.4432292325574627,
+      "std": 0.008017039315022638
+     },
+     "wave2_all_base_rate": {
+      "mean": 0.24979269955255154,
+      "std": 2.7755575615628914e-17
+     }
+    },
+    "cnn": {
+     "wave1_heldout_auc": {
+      "mean": 0.7975296158443713,
+      "std": 0.010247508989699129
+     },
+     "wave1_heldout_ap": {
+      "mean": 0.1853041625807467,
+      "std": 0.06039963634581083
+     },
+     "wave1_heldout_capture20": {
+      "mean": 0.5507190673270285,
+      "std": 0.021275115352541635
+     },
+     "wave1_heldout_base_rate": {
+      "mean": 0.0427358404910513,
+      "std": 0.015420796432220666
+     },
+     "wave2_heldout_auc": {
+      "mean": 0.8291993296958209,
+      "std": 0.005854267206758621
+     },
+     "wave2_heldout_ap": {
+      "mean": 0.5671302732344122,
+      "std": 0.021158929198579795
+     },
+     "wave2_heldout_capture20": {
+      "mean": 0.4403973983947737,
+      "std": 0.00892897125652151
+     },
+     "wave2_heldout_base_rate": {
+      "mean": 0.24963840260279546,
+      "std": 0.010879406095669009
+     },
+     "wave2_all_auc": {
+      "mean": 0.8494401328456188,
+      "std": 0.015488943468242644
+     },
+     "wave2_all_ap": {
+      "mean": 0.5990433528362061,
+      "std": 0.038352098963425126
+     },
+     "wave2_all_capture20": {
+      "mean": 0.46426677167617875,
+      "std": 0.026332583543627712
+     },
+     "wave2_all_base_rate": {
+      "mean": 0.24979269955255154,
+      "std": 0.0
+     }
+    }
+   },
+   "terrain_only": {
+    "logreg": {
+     "wave1_heldout_auc": {
+      "mean": 0.7774814369161437,
+      "std": 0.01836562499851997
+     },
+     "wave1_heldout_ap": {
+      "mean": 0.13265819248909608,
+      "std": 0.014620139664802615
+     },
+     "wave1_heldout_capture20": {
+      "mean": 0.4672234384818954,
+      "std": 0.04289334842705191
+     },
+     "wave1_heldout_base_rate": {
+      "mean": 0.0427358404910513,
+      "std": 0.015420796432220666
+     },
+     "wave2_heldout_auc": {
+      "mean": 0.8407148187566893,
+      "std": 0.019731386085861977
+     },
+     "wave2_heldout_ap": {
+      "mean": 0.5320356441309809,
+      "std": 0.019031812790128905
+     },
+     "wave2_heldout_capture20": {
+      "mean": 0.4419896387989901,
+      "std": 0.03171485379615745
+     },
+     "wave2_heldout_base_rate": {
+      "mean": 0.2496384026027955,
+      "std": 0.010879406095668996
+     },
+     "wave2_all_auc": {
+      "mean": 0.8420713788723951,
+      "std": 0.005159258603973409
+     },
+     "wave2_all_ap": {
+      "mean": 0.5318428913282087,
+      "std": 0.008722878107692095
+     },
+     "wave2_all_capture20": {
+      "mean": 0.43978791404662587,
+      "std": 0.00822054493439674
+     },
+     "wave2_all_base_rate": {
+      "mean": 0.24979269955255154,
+      "std": 2.7755575615628914e-17
+     }
+    },
+    "cnn": {
+     "wave1_heldout_auc": {
+      "mean": 0.8095676296001181,
+      "std": 0.01778929261705684
+     },
+     "wave1_heldout_ap": {
+      "mean": 0.19936323016392388,
+      "std": 0.05412207242122964
+     },
+     "wave1_heldout_capture20": {
+      "mean": 0.5783355492037625,
+      "std": 0.052047463905694175
+     },
+     "wave1_heldout_base_rate": {
+      "mean": 0.0427358404910513,
+      "std": 0.015420796432220666
+     },
+     "wave2_heldout_auc": {
+      "mean": 0.8332503749547119,
+      "std": 0.019406563986443845
+     },
+     "wave2_heldout_ap": {
+      "mean": 0.5593298373092489,
+      "std": 0.029263170711395756
+     },
+     "wave2_heldout_capture20": {
+      "mean": 0.43255467846324797,
+      "std": 0.03270373351576594
+     },
+     "wave2_heldout_base_rate": {
+      "mean": 0.24963840260279546,
+      "std": 0.010879406095669009
+     },
+     "wave2_all_auc": {
+      "mean": 0.8518307724035571,
+      "std": 0.01981640248185917
+     },
+     "wave2_all_ap": {
+      "mean": 0.6022755474905498,
+      "std": 0.04153387034861146
+     },
+     "wave2_all_capture20": {
+      "mean": 0.4641786698042812,
+      "std": 0.024084431320438176
+     },
+     "wave2_all_base_rate": {
+      "mean": 0.24979269955255154,
+      "std": 0.0
+     }
+    }
+   }
+  },
+  "cv": {
+   "n_blocks": 6,
+   "n_folds": 3,
+   "buffer_cells": 16,
+   "seeds_cnn": [
+    0,
+    1,
+    2
+   ],
+   "epochs": 30,
+   "steps_per_epoch": 40
+  },
+  "label_counts": {
+   "wave1": {
+    "flooded": 96075,
+    "dry": 2150664,
+    "ignored": 542161
+   },
+   "wave2": {
+    "flooded": 561219,
+    "dry": 1685520,
+    "ignored": 542161
+   }
+  },
+  "quick": false,
+  "coefficients": [
+   {
+    "feature": "elev",
+    "coef_per_std": -1.4123468,
+    "mean": 24.812515,
+    "std": 47.01988
+   },
+   {
+    "feature": "hand",
+    "coef_per_std": -1.1501268,
+    "mean": 5.27211,
+    "std": 13.930504
+   },
+   {
+    "feature": "occurrence",
+    "coef_per_std": 1.0550706,
+    "mean": 0.1352519,
+    "std": 0.32438302
+   },
+   {
+    "feature": "wc_50",
+    "coef_per_std": -0.7270624,
+    "mean": 0.11987886,
+    "std": 0.29552552
+   },
+   {
+    "feature": "wc_10",
+    "coef_per_std": -0.656135,
+    "mean": 0.20352754,
+    "std": 0.3644386
+   },
+   {
+    "feature": "slope",
+    "coef_per_std": 0.592553,
+    "mean": 2.043202,
+    "std": 3.388809
+   },
+   {
+    "feature": "dist_river_km",
+    "coef_per_std": -0.5055925,
+    "mean": 1.6480225,
+    "std": 1.6874846
+   },
+   {
+    "feature": "wc_80",
+    "coef_per_std": 0.41557854,
+    "mean": 0.14524662,
+    "std": 0.34733537
+   },
+   {
+    "feature": "wc_40",
+    "coef_per_std": 0.27189788,
+    "mean": 0.45157132,
+    "std": 0.47780305
+   },
+   {
+    "feature": "log_upa",
+    "coef_per_std": 0.18007337,
+    "mean": 0.34740138,
+    "std": 1.0120271
+   },
+   {
+    "feature": "wc_30",
+    "coef_per_std": -0.080166414,
+    "mean": 0.053053938,
+    "std": 0.19011757
+   },
+   {
+    "feature": "wc_95",
+    "coef_per_std": -0.06973278,
+    "mean": 0.0065262485,
+    "std": 0.07637093
+   },
+   {
+    "feature": "wc_90",
+    "coef_per_std": 0.024215858,
+    "mean": 0.018019665,
+    "std": 0.11559077
+   },
+   {
+    "feature": "wc_60",
+    "coef_per_std": 0.009023036,
+    "mean": 0.0018768944,
+    "std": 0.030431356
+   },
+   {
+    "feature": "wc_20",
+    "coef_per_std": -0.0034776954,
+    "mean": 0.00029895603,
+    "std": 0.013223089
+   }
+  ]
+ }
+}

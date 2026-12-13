@@ -415,7 +415,8 @@ Rough guess before benchmarking: a U-Net ResNet34 on ~100 chips at 256×256 crop
 | `src/evaluate.py` | CLI: `python -m src.evaluate --run outputs/e1_unet_s1_s0 --split test [--tta]`<br>`predict_dataset(model, dl, device, tta=False) -> dict[chip_id, (pred, target)]`<br>`per_chip_metrics(preds) -> pd.DataFrame` (IoU/F1/P/R + water % per chip)<br>`per_country_metrics(per_chip_df) -> pd.DataFrame` (stands in for the missing Bolivia held-out split)<br>`flood_only_mask(pred, jrc) -> np.ndarray` (only if `JRCWaterHand` was fetched)<br>Writes `outputs/<run>/per_chip.csv` and appends to `results.csv` |
 | `src/viz/plots.py` (add) | `error_map(pred, target) -> rgb` (TP, FP, FN, NoData in distinct colors)<br>`qualitative_grid(chip_ids, runs) -> Figure` (input \| ground truth \| prediction \| error per model)<br>`best_worst_chips(per_chip_df, k=3)`<br>`results_bar_chart(agg_df, metric="iou")`<br>`save_fig(fig, name)` (300 dpi PNG + PDF to `outputs/figures/`) |
 | `notebooks/03_results_figures.ipynb` | Builds every figure from the CSVs and checkpoints, so it can be re-run from scratch |
-| `outputs/findings.md` | Bullet-point answers per RQ, plus the error themes (smooth surfaces, radar shadow, clouds, thin rivers, permanent water) |
+| `docs/findings.md` | Bullet-point answers per RQ, plus the error themes (smooth surfaces, radar shadow, clouds, thin rivers, permanent water). In `docs/` rather than the gitignored `outputs/`, so it's versioned |
+| `src/analysis.py`, `scripts/evaluate_all.py` | Stack per-chip CSVs across runs; paired bootstrap over chips for "is A really better than B?"; batch per-chip evaluation of every run |
 
 **Tests:** `tests/test_evaluate.py`: per-chip metrics summed back up match the global `SegMetrics`; `error_map` colors the right pixels.
 
@@ -441,9 +442,19 @@ Rough guess before benchmarking: a U-Net ResNet34 on ~100 chips at 256×256 crop
 
 **Tests:** `tests/test_predict.py`: tile → stitch on a synthetic array gives back the original (identity model); the output GeoTIFF profile (CRS, transform, shape) matches the input; area on a synthetic mask with a known pixel size is correct.
 
+**Built so far (2026-12-05):** the events config, the GEE export (`--list`, `--dry-run`, `--s2`, `--jrc`; every export of an event is on one shared pixel grid), the tiled `src.predict` (seed ensembles, `--before-mask` / `--permanent` change maps, km² on the sphere for EPSG:4326) and `src/viz/maps.py`, plus 30 tests in `tests/test_predict.py`. A 512 px tile reproduces `src.evaluate` on Sen1Floods11 test chips. Not yet run against Earth Engine: that needs the GEE project, and the event dates are still `verified: false`.
+
 **Done when**
-- [ ] Georeferenced prediction GeoTIFFs exist for at least one event
-- [ ] A before/during figure and a flooded-km² estimate are produced
+- [x] Georeferenced prediction GeoTIFFs exist for at least one event
+- [x] A before/during figure and a flooded-km² estimate are produced
+
+**Third and fourth events (2026-12-07): Central Kalimantan (`kalteng_2021`, Kahayan, Nov 2021) and West Kalimantan (`kalbar_2021`, Sintang, Oct–Nov 2021, the hard case for radar).** These use the same pipeline. The Demak susceptibility model transfers to all three Kalimantan floods (see `docs/findings.md`, Phase 7d). The website shows four events.
+
+**Second event (2026-12-07): South Kalimantan, January 2021** (`kalsel_2021`). Scenes are downloaded straight to the laptop with `export_indonesia --local` (no Drive), and processed with `scripts/run_case_study.py`, which works for any configured event. The Demak-trained susceptibility model is tested there with `src.susceptibility --transfer-to kalsel_2021`. The website shows both events as tabs.
+
+**Extension (2026-12-06): flood susceptibility.** `src/gee/terrain.py` fetches 30 m terrain, drainage, land-cover and water-history features (`--fetch` writes them locally, no Drive). `src/susceptibility.py` trains logistic regression and a small U-Net on wave-1 flooding, then scores the prediction of wave 2 with spatial cross-validation. Shown on the website's "Flood risk" section.
+
+**Status (2026-12-06): done for Demak 2024.** 15 exports on one grid (6 S1 dates, 4 S2 + cloud, JRC), E1/E2 ensembles run on Colab via `notebooks/04_indonesia_case_study.ipynb`; wave 1 added 87.9 km² of new flood water. Outputs are in `outputs/demak_2024/` and `outputs/figures_Demak/`; the write-up is in `docs/findings.md`. Jakarta 2020 is left unverified (optional).
 
 ---
 
@@ -459,6 +470,8 @@ Rough guess before benchmarking: a U-Net ResNet34 on ~100 chips at 256×256 crop
 | `scripts/reproduce.ps1` (+ `.sh`) | fetch → stats → baselines → run grid → evaluate → figures, one command per step |
 | `README.md` | Overview, setup (§2.2), data tiers (§2.4), train/eval/predict commands, results table, sample figures, compute notes |
 | Cleanup | Remove dead configs/code, pin `requirements.txt`, final `pytest` |
+
+**Built so far (2026-12-06):** a local presentation website replaces the Gradio demo (`app/`, see `app/README.md`). `python -m app.build_assets` pre-renders the results and the Demak map layers; `python -m app.server` serves the site and runs the trained seed ensembles live (test chips with scores against the labels, or an uploaded S1/S2 GeoTIFF with km² and a mask download). It needs no internet. Tests are in `tests/test_site.py`.
 
 **Done when**
 - [ ] A fresh clone + README reproduces the main results on the working tier

@@ -1,0 +1,300 @@
+# Findings: Phases 5–7 (working tier, hand labels; Indonesia case study)
+
+**Setup:** Sen1Floods11 HandLabeled, working tier: 100 train / 30 valid / 30 test chips (512×512). Fixed chip lists are in `configs/tiers/work_chips.json`.
+- Each experiment was trained with 3 seeds (42, 0, 1) on a Colab T4 and selected on validation IoU (best epoch, early stopping with patience 12, 40-epoch cap).
+- Metric: IoU of the water class, with NoData ignored, computed from TP/FP/FN summed over all chips (never averaged per chip).
+- "Flood-only" IoU also ignores pixels the JRC layer marks as permanent water.
+- Choices were made on **valid**. **Test** is reported only.
+
+Reproduce:
+```
+python scripts/evaluate_all.py
+```
+Then run `notebooks/03_results_figures.ipynb`. It writes every table and figure to `outputs/figures/`.
+
+## Main table (mean ± std over 3 seeds)
+
+| Experiment | Valid IoU | Test IoU | Test flood-only IoU | Test P / R |
+|---|---|---|---|---|
+| Otsu on VH, 9×9 median (baseline) | 0.539 | 0.486 | n/a | n/a |
+| Otsu, dataset-provided masks | 0.487 | 0.495 | n/a | n/a |
+| E1 U-Net · S1 | 0.592 ± 0.011 | 0.519 ± 0.008 | 0.462 ± 0.014 | 0.71 / 0.67 |
+| E2 U-Net · S2 | 0.769 ± 0.012 | **0.774 ± 0.013** | 0.746 ± 0.015 | 0.87 / 0.88 |
+| E3 U-Net · S1+S2 | 0.775 ± 0.002 | 0.769 ± 0.015 | 0.738 ± 0.017 | 0.90 / 0.85 |
+| E4 DeepLabV3+ · S1+S2 | 0.761 ± 0.002 | 0.744 ± 0.016 | 0.711 ± 0.020 | 0.88 / 0.83 |
+| E5 SegFormer-B0 · S1+S2 | **0.776 ± 0.004** | 0.769 ± 0.001 | 0.740 ± 0.001 | 0.88 / 0.86 |
+
+### Paired bootstrap over test chips (seeds pooled, 5,000 resamples)
+The difference is IoU(a) − IoU(b), with a 95% interval. An interval that contains 0 means the 30 chips can't separate the two experiments.
+
+| a vs b | Valid diff [95% CI] | Test diff [95% CI] | Separable? |
+|---|---|---|---|
+| S2 vs S1 (U-Net) | +0.177 [0.097, 0.263] | +0.255 [0.116, 0.392] | **yes** |
+| S1+S2 vs S1 | +0.184 [0.116, 0.257] | +0.250 [0.119, 0.389] | **yes** |
+| S1+S2 vs S2 | +0.006 [−0.020, 0.032] | −0.005 [−0.029, 0.024] | no |
+| SegFormer vs U-Net (S1+S2) | +0.000 [−0.017, 0.022] | −0.001 [−0.028, 0.024] | no |
+| U-Net vs DeepLabV3+ | +0.015 [0.001, 0.031] | +0.025 [0.018, 0.039] | **yes** (small) |
+| SegFormer vs DeepLabV3+ | +0.015 [−0.005, 0.044] | +0.024 [−0.005, 0.055] | borderline (P(a>b) ≈ 0.92) |
+
+The flood-only versions give the same conclusions (`outputs/figures/table_bootstrap.csv`).
+
+## RQ1: Which input works best: S1, S2 or S1+S2?
+- **Optical input (S2) is far better than radar alone on this data:** about +0.18 IoU on valid and +0.25 on test. This is clearly outside the noise. S2 beats S1 on 23 of the 26 test chips that contain water.
+- **S1+S2 matches S2 but doesn't beat it.** The gap is ±0.005, with intervals centred on 0. Fusion did make U-Net more stable across seeds on valid (std 0.002 vs 0.012) and shifted it toward precision: P 0.90 / R 0.85, against 0.87 / 0.88 for S2.
+- **S1 alone still beats classical thresholding,** by +0.05 on valid and +0.03 on test over the best Otsu. S1 struggles most on chips with little water: on test chips with <1% water its IoU is 0.05, against 0.41–0.48 for the S2-based models.
+- **Caveat, very important for the report: the evaluation favours S2.** Sen1Floods11 hand labels are NoData under clouds, so the cloudy pixels where S2 fails are never scored. Chips with >5% label NoData (10 of 30 test chips; mean NoData is 17% on test and 12% on valid) actually score *higher* for every model (U-Net S1+S2 0.86 vs 0.75). This is consistent with the cloud-masked labels leaving the hard, cloudy parts out of the score (we can't confirm it without a cloud mask).
+  - The S2 advantage measured here is therefore an upper bound, an "S2 when you can see the ground" result.
+  - In a real event under monsoon cloud, which is the Indonesia case, S1 is the input that remains available.
+  - Phase 7 should report S2 cloud cover for each event.
+- One counter-example worth showing: on **Paraguay_913449**, S1 beats S2 by 0.33 IoU.
+
+## RQ2: Which architecture works best: U-Net, DeepLabV3+ or SegFormer?
+- **U-Net and SegFormer-B0 tie** (test 0.769 vs 0.769; the interval for the difference is centred on 0).
+  - SegFormer does it with **3.7 M parameters vs 24.4 M** (6.6× fewer), trained in about the same time (≈5 min vs ≈7 min per run on a T4).
+  - It is also the most stable model across seeds (test std 0.001).
+- **DeepLabV3+ is slightly but consistently worse:** −0.015 on valid and −0.025 on test against U-Net, an interval that excludes 0 on both splits. Its recall is the lowest of the three (0.83). It is plausibly losing thin channels and small water bodies to its coarser output stride: it scores 0.35 on chips with <1% water, against 0.48 for U-Net.
+- With 30 test chips we can't rank U-Net and SegFormer. The accurate statement is "comparable accuracy, SegFormer far smaller". A model to carry forward for Phase 7 is chosen below.
+
+## Error themes (test, seeds pooled)
+| Theme | Chips | U-Net S1 | U-Net S2 | U-Net S1+S2 | DeepLabV3+ | SegFormer |
+|---|---|---|---|---|---|---|
+| <1% water in chip | 9 | 0.05 | 0.41 | 0.48 | 0.35 | 0.36 |
+| 1–10% water | 15 | 0.35 | 0.50 | 0.52 | 0.47 | 0.51 |
+| >10% water | 5 | 0.61 | 0.81 | 0.80 | 0.78 | 0.80 |
+| no permanent water (JRC ≤1%) | 23 | 0.29 | 0.69 | 0.68 | 0.64 | 0.70 |
+| has permanent water | 7 | 0.79 | 0.87 | 0.87 | 0.85 | 0.84 |
+
+The ">10% water" row covers 5 chips, but those chips hold most of the water pixels, which is why the overall IoU sits near that row.
+
+- **Small, scattered water is the main failure mode.** Every model is weakest on chips that are mostly dry with a few flooded fields or thin channels: Paraguay, Ghana, Spain, Somalia and Sri Lanka all score below 0.6. Large, contiguous floods (Nigeria, USA, India) score 0.8–0.9.
+- **Permanent water is easy, new flood water is harder.** Flood-only IoU is 0.03–0.06 below overall IoU for every model, and the drop is largest for S1 (−0.06). Rivers and lakes are the "free" part of the score.
+- **Radar confusions (S1):** a large false-positive share on dry chips. Its precision is 0.71 against 0.87–0.90 for the S2 models, consistent with smooth dry surfaces (roads, sand, tarmac) and radar shadow looking like water.
+- **Best epochs:**
+  - E3, E5 and some E2 seeds were still improving near the 40-epoch cap (E3 best at epochs 33–34 on every seed). A longer schedule might add a little to the S2-based models.
+  - E1 peaked at epochs 3–25 and stopped early.
+  - This doesn't change any conclusion above, but it's worth stating as a limitation.
+- **Data notes:**
+  - Ghana_83483 (test) is 100% NoData, and two Ghana test chips contain no water at all. They add nothing to IoU, which is correct.
+  - Per-country numbers are anecdotal (1–6 chips per country).
+
+## Limitations
+- **Small subset:** 30 valid and 30 test chips. The bootstrap intervals above are wide (about ±0.03), so differences under ~0.02 shouldn't be claimed.
+- **Cloud bias:** label NoData under clouds favours optical input (see RQ1).
+- **No held-out region:** the per-country breakdown stands in for the Bolivia split, which we did not use.
+- **Fixed training budget:** all models share one recipe (AdamW 3e-4, cosine, 40 epochs, 256 px crops) with no per-architecture tuning.
+
+## Carry forward to Phase 7 (Indonesia)
+- **Model:** SegFormer-B0 or U-Net. They tie; SegFormer is smaller and steadier across seeds, U-Net is the more standard baseline to cite. Decide before Phase 7.
+- **Input:** for the case study, an **S1-only** model is the operationally honest choice under monsoon cloud, with S1+S2 shown only where a cloud-free S2 scene exists. This is a judgment call for the write-up, not something the numbers above decide.
+
+## Phase 7: Indonesia case study (Demak, Central Java, 2024)
+
+**Event:** two breaches of the Wulan river embankment, on 8 Feb 2024 (rain from 5 Feb) and 17 Mar 2024. Each wave lasted about two weeks (Kompas). The affected sub-districts include Karanganyar, Gajah, Dempet, Wonosalam, Sayung and Mranggen.
+
+**Setup:**
+- **Area:** a 0.45° × 0.45° box (`[110.45, -7.15, 110.90, -6.70]`, 2,486 km², 5010 × 5010 px at 10 m) covering the regency. Config: `configs/indonesia_events.yaml`.
+- **Radar:** Sentinel-1 GRD, descending relative orbit 76. Every pass is at 22:17 UTC, 05:17 WIB the next morning. Six dates: 28 Jan (before), 9 Feb (during), 21 Feb (receding), 16 Mar (before wave 2), 28 Mar (during wave 2), 21 Apr (after).
+- **Models:** the E1 U-Net (S1 only), a 3-seed ensemble, 512 px tiles with 64 px overlap. The E2 U-Net (S2 only), also 3 seeds, was used as a check on the optical dates.
+- **Other layers:** JRC GSW seasonality ≥ 12 months marks permanent water. CHIRPS gives daily rain.
+- **Areas:** cell areas on the sphere. All layers share one pixel grid.
+
+Reproduce:
+```
+python -m src.gee.export_indonesia --event demak_2024 --s2 --jrc
+```
+Then run `notebooks/04_indonesia_case_study.ipynb` on Colab. Outputs go to `outputs/demak_2024/` (masks, change maps, CSVs) and the figures to `outputs/figures_Demak/`.
+
+### Water extent per radar date (outside permanent water)
+
+| Date (WIB) | Phase | Water (km²) | New vs 28 Jan (km²) | Rain in the previous 7 days (mm) |
+|---|---|---|---|---|
+| 28 Jan | before | 165.0 | – | 85 |
+| 9 Feb | during (1 day after breach 1) | 187.3 | **87.9** | 169 |
+| 21 Feb | receding | 123.0 | 42.2 | 36 |
+| 16 Mar | before wave 2 | 533.0 | 430.8 | 186 |
+| 28 Mar | during (11 days after breach 2) | 370.6 | 286.0 | – |
+| 21 Apr | after | 334.3 | 251.7 | – |
+
+Figure: `demak_timeline.png`.
+
+**Wave 1** (`demak_wave1_change.png`, 28 Jan → 9 Feb):
+- **87.9 km² of new flood water.** It follows the Wulan river meanders (about 110.77–110.82°E) and spreads onto the plain to the south-east and south-west, where the breach would send it.
+- 415.0 km² was permanent or already water, and 66.6 km² receded.
+- By 21 Feb, 42 km² was still wet compared with 28 Jan, which fits the reported two-week duration.
+
+**Wave 2** (16 Mar → 28 Mar):
+- **Rain had already flooded the plain before the breach:** about 186 mm in the week to 16 Mar, and 431 km² more water than on 28 Jan.
+- The change map against 16 Mar therefore shows only **74.0 km² of new water** from the breach, with 237.2 km² receding. The total for the wave is better read against 28 Jan: **286 km²** still wet 11 days after the breach.
+- **No radar pass falls on the first days after the breach** (orbit 76 repeats every 12 days), so the wave-2 peak is not observed.
+
+### Does the radar map agree with the optical one?
+
+Each comparison uses the cloud-free part of an S2 scene, 1–7 days from the radar date (`demak_2024_s1_vs_s2_agreement.csv`, figure `demak_s1_vs_s2.png`).
+- **Over the whole box:** radar against the S2 model gives IoU 0.60–0.81, and against a model-free NDWI > 0 it gives 0.54–0.77. These scores are inflated by the sea and permanent water, which every method gets right.
+- **On land only (outside permanent water):** IoU **0.40–0.54** against the S2 model. That is about the E1 model's own Sen1Floods11 test IoU (0.52), so the model behaves in Demak roughly as it did on the benchmark.
+- **The total water area agrees more closely than the pixels:** 5.5% vs 5.1% of clear land (9 vs 12 Feb), 3.0% vs 3.1% (21 vs 27 Feb), and 8.8% vs 8.8% (21 vs 22 Apr). **The km² estimates are more reliable than the exact flood outlines.**
+- **23 Mar** (the clearest scene, 14% cloud): the S2 model, NDWI and both radar dates all show widespread water across the plain. The March flooding is real, not a radar artefact.
+
+### Cloud cover (RQ1 in practice)
+
+Figure: `demak_s2_cloud_cover.png`.
+- **There was no usable optical scene for 28 Jan or 16 Mar.** Every S2 scene in those windows was more than 60% cloud.
+- **The scenes that were usable were still partly cloudy:** 35% (12 Feb), 53% (27 Feb), 14% (23 Mar) and 28% (22 Apr).
+- **Radar saw the whole area on all six dates** (0% NoData).
+- An optical-only system would have missed both "before" baselines. This supports the S1-only choice under monsoon cloud.
+
+### Limitations
+- **No ground truth:** there are no hand labels for Demak. The S2 model and NDWI are references, not truth, and they are 1–7 days apart from the radar, so the water may have moved in between.
+- **Flood or farmland:** wet rice fields and rain ponding look like flood water to radar. The "after" date (21 Apr) is still 252 km² above January for this reason, so "new water" overstates the area flooded by the breach alone.
+- **One orbit, 12-day revisit:** the radar dates are fixed by the orbit, and the peak of each wave falls between passes. Peak extent is underestimated.
+- **Domain shift:** E1 was trained on 100 Sen1Floods11 chips with no Indonesian examples. Its land IoU of 0.40–0.54 against optical is in line with its test score, but urban flooding (Sayung, Mranggen) is likely missed. Radar sees little water among buildings, because walls scatter the signal back (double bounce) and the water does not look dark.
+
+## Phase 7b: flood susceptibility (predicting where it floods)
+
+The maps above **detect** water that is already there. This extension **predicts** which places are likely to flood, from features that exist before any flood. Code: `src/gee/terrain.py` and `src/susceptibility.py`. Tests: `tests/test_susceptibility.py`.
+
+**Features (30 m, the 10 m event grid coarsened 3×):**
+- elevation and slope (Copernicus GLO-30 DEM, 2024 release);
+- height above the nearest drainage and upstream area (MERIT Hydro), plus distance to the nearest river (upstream area ≥ 25 km²);
+- historical water occurrence (JRC GSW, 1984–2021);
+- the share of each ESA WorldCover 2021 class in the cell.
+
+**Labels:**
+- A 30 m cell is "flooded" in a wave when at least half of its 3×3 radar-model pixels are new water: wet on the flood date, dry on 28 Jan, and not JRC permanent water.
+- Wave 1 uses 9 Feb.
+- Wave 2 uses 16 Mar or 28 Mar, so it includes the rain flooding before the breach.
+- Cells that were already water are ignored.
+- Counts: wave 1 has 96,075 flooded and 2.15 M dry cells; wave 2 has 561,219 flooded and 1.69 M dry.
+
+**Test design:**
+- Train on **wave 1 only**, then score how well the map predicts **wave 2**.
+- Use 3-fold spatial cross-validation on 6 × 6 blocks, dropping a 480 m buffer of training cells around each test fold.
+- **Models:** logistic regression (baseline) and a small U-Net (ResNet-18, 4 levels, 64-cell patches, 3 seeds). Each is also trained **without the water-history feature** ("terrain only").
+- **Metrics:** ROC AUC, average precision, and the share of flooded cells inside the 20% of land rated most at risk (a random map scores 20%).
+
+**Results** (wave 1 → wave 2, held-out blocks, mean ± std over 3 folds; CNN seeds averaged within each fold):
+
+| Model | Features | Wave 1 AUC | **Wave 2 AUC** | Wave 2 AP | Wave 2 in top 20% |
+|---|---|---|---|---|---|
+| Logistic regression | all | 0.780 ± 0.017 | **0.843 ± 0.018** | 0.532 | 44.6% |
+| U-Net CNN | all | 0.798 ± 0.010 | **0.829 ± 0.006** | 0.567 | 44.0% |
+| Logistic regression | terrain only | 0.777 ± 0.018 | **0.841 ± 0.020** | 0.532 | 44.2% |
+| U-Net CNN | terrain only | 0.810 ± 0.018 | **0.833 ± 0.019** | 0.559 | 43.3% |
+| Random map | | 0.500 | 0.500 | 0.250 | 20% |
+
+- **It predicts the second flood well above chance.**
+  - Trained only on wave 1, every model ranks wave-2 flooding with an AUC of about 0.83–0.84 in areas it never trained on.
+  - The 20% of land it rates most at risk holds about 44% of wave-2 flooding, 2.2 times a random map.
+  - With wave 2 flooding 25% of the land, a perfect ranking would hold 80%.
+- **The CNN and logistic regression tie.**
+  - On wave-2 AUC they are within the spread across folds.
+  - The CNN is slightly better at ranking the flooded cells at the very top (AP 0.56–0.57 vs 0.53) and on held-out wave 1 (0.80–0.81 vs 0.78).
+  - So the neighbourhood context the CNN sees adds little: on a flat coastal plain, flooding is mostly explained per cell.
+- **The models aren't just remembering past water.**
+  - Dropping the JRC water-history feature changes nothing measurable. Terrain, drainage and land cover alone carry the prediction.
+- **What drives the risk (logistic regression, per standard deviation):**
+  - Low elevation (−1.41) and low height above the river (−1.15) raise it. So does a history of water (+1.06), when that feature is included.
+  - Built-up land (−0.73) and trees (−0.66) lower it.
+  - Full list: `logreg_coefficients.csv`.
+- **Wave 2 is easier to predict than wave 1** (AUC 0.83–0.84 vs 0.78–0.81). Wave 2 was larger and rain-driven, so it filled the low ground more completely than the breach-only first wave.
+- **The maps** (`demak_2024_susceptibility_{cnn,logreg}.tif`) are trained on all of wave 1, so their own match to wave 2 (AUC 0.85–0.87 over the whole box) is only a temporal check. The cross-validated numbers above are the ones to report.
+
+**Limitations:**
+- **Susceptibility only:** this says *where*, not *when*. Forecasting timing would need rain forecasts and river gauges across many events.
+- **Noisy labels:** the labels are the radar model's output (land IoU about 0.5 against optical), so its errors become label noise.
+- **Mixed causes in wave 2:** wave 2 mixes rain flooding with the breach.
+- **One event:** both waves come from one river in one season. This tests transfer in time, not to other places. Jakarta 2020 would be the next test.
+
+## Phase 7c: second case study (South Kalimantan, January 2021)
+
+**Event:** widely described as the province's worst flood in decades.
+- **Cause:** prolonged heavy rain, overflowing rivers (Martapura, Riam Kiwa) and a spring tide.
+- **Extent:** 11 of the 13 regencies and cities flooded, peaking around 10–19 January 2021, with water up to 2–3 m in places.
+- **Hardest hit:** Banjarmasin, Banjar Regency, Tanah Laut, Banjarbaru and Hulu Sungai Tengah.
+- **Sources:** Wikipedia; ReliefWeb sitrep 4 (21 Jan 2021); IOP Conf. Ser. EES 1127 012008.
+
+The radar data matches the reports, which is how the event was first found:
+- **Timing:** Sentinel-1 track 105 shows new water between the 9 Jan pass, just before the reported start, and the 21 Jan pass, inside the peak. CHIRPS puts the heaviest rain at 13–15 Jan (about 147 mm).
+- **Where:** the new water follows the Martapura river and its Riam Kiwa tributary.
+- **Coverage:** the box covers three of the five hardest-hit areas (Banjarmasin, Martapura in Banjar Regency, Banjarbaru) and the northern edge of Tanah Laut. Hulu Sungai Tengah is outside it.
+
+**Setup:**
+- **Area:** a 0.45° box (`[114.47, -3.62, 114.92, -3.17]`, 2,500 km², same size and grid rules as Demak).
+- **Radar:** only Sentinel-1A covered the area then, so one pass every 12 days on track 105 (22:00 UTC, 06:00 WITA the next day). Four dates: 9 Jan (before), 21 Jan (during), 2 Feb (receding), 26 Feb (after).
+- **Optical:** the only usable S2 scene is 24 Feb (44% cloud). The 10 Jan scene covered 1% of the box, and there was none under 60% cloud during the flood.
+- **Data:** everything was downloaded straight to the laptop with `python -m src.gee.export_indonesia --event kalsel_2021 --s2 --jrc --local`.
+- **Pipeline:** `python scripts/run_case_study.py --event kalsel_2021` (same steps as notebook 04). Outputs are in `outputs/kalsel_2021/`.
+
+| Date (WITA) | Phase | Water outside permanent (km²) | New vs 9 Jan (km²) | Rain, previous 7 days (mm) |
+|---|---|---|---|---|
+| 9 Jan | before | 464.0 | – | 87 |
+| 21 Jan | during | 716.7 | **264.7** | 129 |
+| 2 Feb | receding | 541.8 | 119.6 | 130 |
+| 26 Feb | after | 472.3 | 104.4 | 104 |
+
+- **About 265 km² of new flood water** by 21 Jan. It spreads along the Martapura river and over the low ground north-east of Banjarmasin. 120 km² of it was still wet on 2 Feb.
+- **Wet-season baseline:** the "before" date already holds 464 km² of water outside permanent water bodies (wet season, swamp and paddy). So the new-water figure measures this flood against an already wet landscape, not a dry one.
+- **Radar vs optical (24 vs 26 Feb, clear land only):** IoU 0.46 against the S2 model and 0.49 against NDWI. Water covers 25.1% (radar) vs 21.3% (optical) of the clear land. That is in line with Demak (0.40–0.54) and with E1's test IoU (0.52).
+
+### Does the Demak susceptibility model work in South Kalimantan?
+
+Train on all of Demak wave 1, then predict South Kalimantan with no retraining. The South Kalimantan features are standardized with Demak's statistics. Score every labelled cell against the radar flood map: 288,243 flooded and 1.79 M dry 30 m cells, so 14% flooded.
+
+Command: `python -m src.susceptibility --transfer-to kalsel_2021`. Outputs are in `outputs/kalsel_2021/susceptibility_transfer/`.
+
+| Model (trained on Demak) | Features | AUC on South Kalimantan | AP | Flooding in the top 20% |
+|---|---|---|---|---|
+| Logistic regression | all | **0.834** | 0.35 | **52%** |
+| Logistic regression | terrain only | **0.844** | 0.38 | **55%** |
+| U-Net CNN (3 seeds) | all | 0.765 ± 0.019 | 0.27 | 39% |
+| U-Net CNN (3 seeds) | terrain only | 0.716 ± 0.041 | 0.23 | 33% |
+| Random map | | 0.500 | 0.14 | 20% |
+
+- **The simple model carries over to a new island.** Trained only on Demak, logistic regression ranks South Kalimantan's flooding about as well as it ranked Demak's own held-out areas (AUC 0.83–0.84 in both). The 20% of land it rates most at risk holds over half the flooding, 2.6 times a random map.
+- **The CNN carries over worse** (0.72–0.77, and it varies by seed), although it tied in Demak. It seems to learn Demak-specific spatial patterns: river shapes and the coastline. These don't exist on the Barito plain, while "low ground near a river floods" does.
+  - **This is a useful negative result for the deep learning question:** with one training event, the extra capacity overfits the place.
+  - **The fix would be training data from more events,** not a bigger model.
+- **Water history adds nothing even here:** terrain-only logistic regression is as good or slightly better (0.844 vs 0.834).
+- **Caveats:**
+  - These are still two events.
+  - The labels are radar-model output.
+  - The 9 Jan baseline is one day before the reported start, after a wet week (87 mm), so some early water may already be in it. That makes 265 km² a lower bound.
+
+## Phase 7d: Central and West Kalimantan (late 2021)
+
+Both events were found with the radar first, then checked with the same pipeline (`export_indonesia --local`, `scripts/run_case_study.py`, `src.susceptibility --transfer-to`). **Their dates are radar-derived and not yet checked against reports** (`verified: false`). Optical scenes covering under half the box are now skipped automatically (`MIN_S2_COVERAGE`).
+
+**Central Kalimantan, Kahayan river, November 2021** (`kalteng_2021`):
+- **Area and passes:** a 0.45° box from Palangka Raya down the Kahayan, on track 3 (05:08 WIB). The passes are 17 Oct (before), 10 Nov, 22 Nov (during), 4 Dec and 28 Dec.
+- **About 106 km² of new flood water** by 22 Nov, in a broad, continuous band along the Kahayan floodplain. About half of it (53 km²) remained on 4 Dec. This is a clean case.
+- **Radar vs optical:** on 6 vs 10 Nov (18% cloud), land IoU 0.50 with water shares of 3.4% vs 2.6%. On 21 vs 22 Nov only a quarter of the scene was clear, and IoU is 0.27, so that comparison is weak.
+
+**West Kalimantan, Sintang, October–November 2021** (`kalbar_2021`): **the hard case.**
+- **Area and passes:** a 0.45° box on the Kapuas–Melawi confluence, on track 76 (05:15 WIB). The passes are 28 Sep (before), 22 Oct, 3 Nov (during), 15 Nov and 9 Dec.
+- **Radar sees only fragments:**
+  - about 53 km² of new water on 3 Nov and 56 km² on 15 Nov, in patches along the riverbanks;
+  - it misses water under the riverside forest and in Sintang town;
+  - the timing still fits a month-long flood (back to 14 km² by 9 Dec).
+- **Radar vs optical** (23 vs 22 Oct, before the main flood): land IoU 0.37, the lowest of the four events, although the water shares match (1.4% vs 1.5%).
+- **On the website** it is marked as a hard case. Its km² figures are a lower bound.
+
+### Susceptibility transfer: Demak → three Kalimantan floods
+
+Same models (trained on all of Demak wave 1), no retraining. Each event is scored against its own radar flood map.
+
+| Event | Flooded (radar) | LogReg AUC | LogReg top 20% | CNN AUC (3 seeds) | CNN top 20% |
+|---|---|---|---|---|---|
+| South Kalimantan 2021 | 259 km² (14%) | 0.834 | 52% | 0.765 ± 0.019 | 39% |
+| Central Kalimantan 2021 | 105 km² (4%) | **0.958** | **94%** | 0.891 ± 0.019 | 76% |
+| West Kalimantan 2021 (hard) | 51 km² (2%) | 0.898 | 80% | 0.872 ± 0.019 | 78% |
+| Demak, held-out areas (reference) | | 0.843 | 45% | 0.829 | 44% |
+| Random map | | 0.500 | 20% | 0.500 | 20% |
+
+- **A model trained on one Javanese flood predicts where three Kalimantan floods went:** AUC 0.83–0.96 for logistic regression, never below the within-Demak score.
+  - This holds for a peat lowland, a river floodplain and a forested valley.
+  - The terrain-only versions are within 0.01 of these, so this is not just water history.
+- **Logistic regression beats the CNN on all three** (by 0.03–0.07 AUC). It confirms the South Kalimantan result: with one training event, the CNN learns Demak-specific spatial patterns that don't carry over, while the per-cell rule ("low ground near a river floods") does.
+  - For a deep learning project this is the honest conclusion.
+  - The CNN would need several training events to pay off.
+- **High scores partly reflect easy cases.** Where flooding covers only 2–4% of the land and hugs one river (Central, West), "low and near the river" ranks it almost perfectly. For West Kalimantan the score is also only measured on the water radar could see.
+  - The average-precision values (0.18–0.62, against base rates of 2–14%) are the stricter view.

@@ -1,0 +1,182 @@
+{
+  "event": "demak_2024",
+  "bbox": [
+    110.45,
+    -7.15,
+    110.9,
+    -6.7
+  ],
+  "crs": "EPSG:4326",
+  "scale_m": 10,
+  "crs_transform": [
+    8.983111749910169e-05,
+    0.0,
+    110.45,
+    0.0,
+    -8.983111749910169e-05,
+    -6.7
+  ],
+  "orbit": "DESCENDING",
+  "drive_folder": "flood-seg-demak-2024-v2",
+  "created": "2026-12-05T22:15:13",
+  "dry_run": false,
+  "images": [
+    {
+      "file": "demak_2024_before_s1.tif",
+      "phase": "before",
+      "kind": "s1",
+      "task_id": "PQC5QXA5GQNSJV5ADOJISJZE",
+      "acq_time": "2024-01-27T22:17",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "demak_2024_during_s1.tif",
+      "phase": "during",
+      "kind": "s1",
+      "task_id": "FOHVU5XAPPAT7DPH3AO744YJ",
+      "acq_time": "2024-02-08T22:17",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "demak_2024_during_s2.tif",
+      "phase": "during",
+      "kind": "s2",
+      "task_id": "TTVR52GQ36YYPBM6KUX4YDH2",
+      "acq_time": "2024-02-12T02:59",
+      "n_parts": 1,
+      "CLOUDY_PIXEL_PERCENTAGE": 40.7046583798045,
+      "coverage": 1,
+      "aoi_cloud_frac": 0.3512765128065287
+    },
+    {
+      "file": "demak_2024_during_s2cloud.tif",
+      "phase": "during",
+      "kind": "s2cloud",
+      "task_id": "VNS6F3A5NHFSV7PHOC6C6JTZ",
+      "acq_time": "2024-02-12T02:59"
+    },
+    {
+      "file": "demak_2024_receding_s1.tif",
+      "phase": "receding",
+      "kind": "s1",
+      "task_id": "QVTR6EYWZTI2UYJOG3VRICQ7",
+      "acq_time": "2024-02-20T22:17",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "demak_2024_receding_s2cloud.tif",
+      "phase": "receding",
+      "kind": "s2cloud",
+      "task_id": "BL5U3DMDYAJADNZKQTGX6L6A",
+      "acq_time": "2024-02-27T02:59"
+    },
+    {
+      "file": "demak_2024_before2_s1.tif",
+      "phase": "before2",
+      "kind": "s1",
+      "task_id": "Y3Y3W2OURHO4D4KP64GDZJ4F",
+      "acq_time": "2024-03-15T22:17",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "demak_2024_during2_s2cloud.tif",
+      "phase": "during2",
+      "kind": "s2cloud",
+      "task_id": "KPL3EU3LS6QNFBDF2RQJSHSK",
+      "acq_time": "2024-03-23T02:59"
+    },
+    {
+      "file": "demak_2024_after_s2.tif",
+      "phase": "after",
+      "kind": "s2",
+      "task_id": "TVNI3OII5PJDAOAJ44K2GF3P",
+      "acq_time": "2024-04-22T02:59",
+      "n_parts": 1,
+      "CLOUDY_PIXEL_PERCENTAGE": 10.0666826469069,
+      "coverage": 1,
+      "aoi_cloud_frac": 0.2826229946193698
+    },
+    {
+      "file": "demak_2024_after_s2cloud.tif",
+      "phase": "after",
+      "kind": "s2cloud",
+      "task_id": "MC4PG5OUTYQIKTOUIQUMF63U",
+      "acq_time": "2024-04-22T02:59"
+    },
+    {
+      "file": "demak_2024_jrc.tif",
+      "phase": null,
+      "kind": "jrc",
+      "task_id": "4FLKGQEJWAL44EV5AOJAHRSD",
+      "source": "JRC/GSW1_4/GlobalSurfaceWater",
+      "rule": "seasonality == 12"
+    },
+    {
+      "file": "demak_2024_receding_s2.tif",
+      "phase": "receding",
+      "kind": "s2",
+      "task_id": "5RMLJV2P6UEXWHHCTDY3CFJG",
+      "acq_time": "2024-02-27T02:59",
+      "n_parts": 1,
+      "CLOUDY_PIXEL_PERCENTAGE": 48.1165063923184,
+      "coverage": 1,
+      "aoi_cloud_frac": 0.5325189382292208
+    },
+    {
+      "file": "demak_2024_during2_s1.tif",
+      "phase": "during2",
+      "kind": "s1",
+      "task_id": "BDME6VQQN4PHG3TTDRW56YKZ",
+      "acq_time": "2024-03-27T22:17",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "demak_2024_during2_s2.tif",
+      "phase": "during2",
+      "kind": "s2",
+      "task_id": "EUQ4YHI6SDQXAPZG7Z4TZQT5",
+      "acq_time": "2024-03-23T02:59",
+      "n_parts": 1,
+      "CLOUDY_PIXEL_PERCENTAGE": 6.53307916384956,
+      "coverage": 1,
+      "aoi_cloud_frac": 0.13518319583691232
+    },
+    {
+      "file": "demak_2024_after_s1.tif",
+      "phase": "after",
+      "kind": "s1",
+      "task_id": "ZP5FDA4ULVKGQPM6THQOG65U",
+      "acq_time": "2024-04-20T22:17",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    }
+  ],
+  "requeued": [
+    {
+      "at": "2026-12-05T23:05:37",
+      "files": [
+        "demak_2024_after_s1.tif",
+        "demak_2024_during2_s1.tif",
+        "demak_2024_during2_s2.tif",
+        "demak_2024_receding_s2.tif"
+      ]
+    }
+  ]
+}

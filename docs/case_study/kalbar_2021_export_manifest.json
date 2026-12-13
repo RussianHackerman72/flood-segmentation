@@ -1,0 +1,109 @@
+{
+  "event": "kalbar_2021",
+  "bbox": [
+    111.27,
+    -0.16,
+    111.72,
+    0.29
+  ],
+  "crs": "EPSG:4326",
+  "scale_m": 10,
+  "crs_transform": [
+    8.983111749910169e-05,
+    0.0,
+    111.27,
+    0.0,
+    -8.983111749910169e-05,
+    0.29
+  ],
+  "orbit": "DESCENDING",
+  "drive_folder": "flood-seg-kalbar-2021",
+  "created": "2026-12-07T12:26:17",
+  "dry_run": false,
+  "images": [
+    {
+      "file": "kalbar_2021_before_s1.tif",
+      "phase": "before",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-09-27T22:15",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalbar_2021_early_s1.tif",
+      "phase": "early",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-10-21T22:15",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalbar_2021_early_s2.tif",
+      "phase": "early",
+      "kind": "s2",
+      "task_id": null,
+      "acq_time": "2021-10-23T03:07",
+      "n_parts": 2,
+      "CLOUDY_PIXEL_PERCENTAGE": 17.9501,
+      "coverage": 0.8408615298149731,
+      "aoi_cloud_frac": 0.3281178044856163
+    },
+    {
+      "file": "kalbar_2021_early_s2cloud.tif",
+      "phase": "early",
+      "kind": "s2cloud",
+      "task_id": null,
+      "acq_time": "2021-10-23T03:07"
+    },
+    {
+      "file": "kalbar_2021_during_s1.tif",
+      "phase": "during",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-11-02T22:15",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalbar_2021_late_s1.tif",
+      "phase": "late",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-11-14T22:15",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalbar_2021_after_s1.tif",
+      "phase": "after",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-12-08T22:15",
+      "n_parts": 1,
+      "relativeOrbitNumber_start": 76,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalbar_2021_jrc.tif",
+      "phase": null,
+      "kind": "jrc",
+      "task_id": null,
+      "source": "JRC/GSW1_4/GlobalSurfaceWater",
+      "rule": "seasonality == 12"
+    }
+  ],
+  "notes": [
+    "before_s2 (25 Sep, 6% of the box) and after_s2 (9 Dec, 4%) dropped"
+  ]
+}

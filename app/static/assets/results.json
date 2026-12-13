@@ -1,0 +1,151 @@
+{
+ "experiments": [
+  {
+   "id": "e1_unet_s1",
+   "label": "E1 U-Net \u00b7 S1 (radar)",
+   "arch": "U-Net (ResNet-34)",
+   "inputs": "s1",
+   "test_iou": 0.5194626853099172,
+   "test_iou_std": 0.007864879735881224,
+   "test_seeds": [
+    {
+     "seed": 42,
+     "iou": 0.5259905397917025
+    },
+    {
+     "seed": 0,
+     "iou": 0.5107309733111586
+    },
+    {
+     "seed": 1,
+     "iou": 0.5216665428268906
+    }
+   ],
+   "valid_iou": 0.5918693089210435,
+   "precision": 0.7088004410841965,
+   "recall": 0.664575275879124
+  },
+  {
+   "id": "e2_unet_s2",
+   "label": "E2 U-Net \u00b7 S2 (optical)",
+   "arch": "U-Net (ResNet-34)",
+   "inputs": "s2",
+   "test_iou": 0.7744197597386622,
+   "test_iou_std": 0.012643329164336773,
+   "test_seeds": [
+    {
+     "seed": 42,
+     "iou": 0.7828382471070972
+    },
+    {
+     "seed": 0,
+     "iou": 0.7598809190062344
+    },
+    {
+     "seed": 1,
+     "iou": 0.780540113102655
+    }
+   ],
+   "valid_iou": 0.7688270644123381,
+   "precision": 0.8678879670155665,
+   "recall": 0.8779381836167124
+  },
+  {
+   "id": "e3_unet_s1s2",
+   "label": "E3 U-Net \u00b7 S1+S2",
+   "arch": "U-Net (ResNet-34)",
+   "inputs": "s1s2",
+   "test_iou": 0.7691598907444733,
+   "test_iou_std": 0.014824420503593706,
+   "test_seeds": [
+    {
+     "seed": 42,
+     "iou": 0.7613906748342024
+    },
+    {
+     "seed": 0,
+     "iou": 0.7862540750127259
+    },
+    {
+     "seed": 1,
+     "iou": 0.7598349223864918
+    }
+   ],
+   "valid_iou": 0.7752985587151667,
+   "precision": 0.8963544451915384,
+   "recall": 0.8450429933594416
+  },
+  {
+   "id": "e4_deeplab",
+   "label": "E4 DeepLabV3+ \u00b7 S1+S2",
+   "arch": "DeepLabV3+ (ResNet-34)",
+   "inputs": "s1s2",
+   "test_iou": 0.7441941849668318,
+   "test_iou_std": 0.015912159979392715,
+   "test_seeds": [
+    {
+     "seed": 42,
+     "iou": 0.7564352195435962
+    },
+    {
+     "seed": 0,
+     "iou": 0.7262071332400538
+    },
+    {
+     "seed": 1,
+     "iou": 0.7499402021168451
+    }
+   ],
+   "valid_iou": 0.760682034580229,
+   "precision": 0.8760689218352337,
+   "recall": 0.8327120478703997
+  },
+  {
+   "id": "e5_segformer",
+   "label": "E5 SegFormer-B0 \u00b7 S1+S2",
+   "arch": "SegFormer-B0",
+   "inputs": "s1s2",
+   "test_iou": 0.7686392527632409,
+   "test_iou_std": 0.0013185607191443236,
+   "test_seeds": [
+    {
+     "seed": 42,
+     "iou": 0.7688026135639632
+    },
+    {
+     "seed": 0,
+     "iou": 0.7672466233529404
+    },
+    {
+     "seed": 1,
+     "iou": 0.769868521372819
+    }
+   ],
+   "valid_iou": 0.7756770047594537,
+   "precision": 0.8746721488673659,
+   "recall": 0.8640043621739517
+  }
+ ],
+ "baselines": [
+  {
+   "id": "baseline_otsu_vh_global_med9",
+   "label": "Otsu on VH + 9\u00d79 median",
+   "test_iou": 0.4858993635325638
+  },
+  {
+   "id": "baseline_otsu_provided",
+   "label": "Otsu (dataset-provided)",
+   "test_iou": 0.4951320574464538
+  },
+  {
+   "id": "baseline_otsu_vh_global",
+   "label": "Otsu on VH (global)",
+   "test_iou": 0.3700745444308472
+  },
+  {
+   "id": "baseline_otsu_vh_chip",
+   "label": "Otsu on VH (per chip)",
+   "test_iou": 0.182086591294228
+  }
+ ]
+}

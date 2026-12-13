@@ -1,0 +1,422 @@
+[
+ {
+  "id": "Ghana_167233",
+  "country": "Ghana",
+  "has_s2": true,
+  "water_frac": 0.0,
+  "nodata_frac": 0.0,
+  "iou": {
+   "e1_unet_s1": 0.0,
+   "e2_unet_s2": null,
+   "e3_unet_s1s2": null,
+   "e4_deeplab": null,
+   "e5_segformer": null
+  }
+ },
+ {
+  "id": "Ghana_359826",
+  "country": "Ghana",
+  "has_s2": true,
+  "water_frac": 0.013336181640625,
+  "nodata_frac": 0.0,
+  "iou": {
+   "e1_unet_s1": 0.4041077283187277,
+   "e2_unet_s2": 0.5020852867102845,
+   "e3_unet_s1s2": 0.5285816097955612,
+   "e4_deeplab": 0.4861557125292395,
+   "e5_segformer": 0.5342174334662201
+  }
+ },
+ {
+  "id": "Ghana_53713",
+  "country": "Ghana",
+  "has_s2": true,
+  "water_frac": 0.0,
+  "nodata_frac": 0.0,
+  "iou": {
+   "e1_unet_s1": 0.0,
+   "e2_unet_s2": null,
+   "e3_unet_s1s2": null,
+   "e4_deeplab": null,
+   "e5_segformer": null
+  }
+ },
+ {
+  "id": "Ghana_83483",
+  "country": "Ghana",
+  "has_s2": true,
+  "water_frac": 0.0,
+  "nodata_frac": 1.0,
+  "iou": {
+   "e1_unet_s1": null,
+   "e2_unet_s2": null,
+   "e3_unet_s1s2": null,
+   "e4_deeplab": null,
+   "e5_segformer": null
+  }
+ },
+ {
+  "id": "Ghana_97059",
+  "country": "Ghana",
+  "has_s2": true,
+  "water_frac": 0.0,
+  "nodata_frac": 0.8955001831054688,
+  "iou": {
+   "e1_unet_s1": 0.0,
+   "e2_unet_s2": null,
+   "e3_unet_s1s2": 0.0,
+   "e4_deeplab": null,
+   "e5_segformer": null
+  }
+ },
+ {
+  "id": "India_399883",
+  "country": "India",
+  "has_s2": true,
+  "water_frac": 0.5199127197265625,
+  "nodata_frac": 9.5367431640625e-05,
+  "iou": {
+   "e1_unet_s1": 0.7553473454279022,
+   "e2_unet_s2": 0.8279316719624683,
+   "e3_unet_s1s2": 0.8186436268557836,
+   "e4_deeplab": 0.8044900991467925,
+   "e5_segformer": 0.7850000950764625
+  }
+ },
+ {
+  "id": "India_747992",
+  "country": "India",
+  "has_s2": true,
+  "water_frac": 0.44754791259765625,
+  "nodata_frac": 0.000217437744140625,
+  "iou": {
+   "e1_unet_s1": 0.4500391485698196,
+   "e2_unet_s2": 0.8138800749568937,
+   "e3_unet_s1s2": 0.838193973741991,
+   "e4_deeplab": 0.81028567288979,
+   "e5_segformer": 0.8359362656457433
+  }
+ },
+ {
+  "id": "Mekong_333434",
+  "country": "Mekong",
+  "has_s2": true,
+  "water_frac": 0.0125274658203125,
+  "nodata_frac": 0.22510910034179688,
+  "iou": {
+   "e1_unet_s1": 0.13375264754590857,
+   "e2_unet_s2": 0.13985509517851125,
+   "e3_unet_s1s2": 0.1835719137272764,
+   "e4_deeplab": 0.14239494229765412,
+   "e5_segformer": 0.1550980751349517
+  }
+ },
+ {
+  "id": "Mekong_382276",
+  "country": "Mekong",
+  "has_s2": true,
+  "water_frac": 0.03741455078125,
+  "nodata_frac": 0.000125885009765625,
+  "iou": {
+   "e1_unet_s1": 0.89412827833899,
+   "e2_unet_s2": 0.9133202601965914,
+   "e3_unet_s1s2": 0.9294278364574593,
+   "e4_deeplab": 0.9231132977696802,
+   "e5_segformer": 0.9292760098876965
+  }
+ },
+ {
+  "id": "Mekong_424793",
+  "country": "Mekong",
+  "has_s2": true,
+  "water_frac": 0.015270233154296875,
+  "nodata_frac": 0.013950347900390625,
+  "iou": {
+   "e1_unet_s1": 0.43265310484664915,
+   "e2_unet_s2": 0.514637562672623,
+   "e3_unet_s1s2": 0.5089273064710113,
+   "e4_deeplab": 0.4581276352638237,
+   "e5_segformer": 0.48669861696456224
+  }
+ },
+ {
+  "id": "Nigeria_225131",
+  "country": "Nigeria",
+  "has_s2": true,
+  "water_frac": 0.004314422607421875,
+  "nodata_frac": 0.07968521118164062,
+  "iou": {
+   "e1_unet_s1": 0.0882648246799601,
+   "e2_unet_s2": 0.4798246110461575,
+   "e3_unet_s1s2": 0.38233959248252813,
+   "e4_deeplab": 0.20819588496285332,
+   "e5_segformer": 0.3451686934755461
+  }
+ },
+ {
+  "id": "Nigeria_417184",
+  "country": "Nigeria",
+  "has_s2": true,
+  "water_frac": 0.005279541015625,
+  "nodata_frac": 0.7746696472167969,
+  "iou": {
+   "e1_unet_s1": 0.095367725176002,
+   "e2_unet_s2": 0.09018639453550714,
+   "e3_unet_s1s2": 0.06018542448629044,
+   "e4_deeplab": 0.06584827983924517,
+   "e5_segformer": 0.18848370392920452
+  }
+ },
+ {
+  "id": "Nigeria_812045",
+  "country": "Nigeria",
+  "has_s2": true,
+  "water_frac": 0.45821380615234375,
+  "nodata_frac": 0.09540557861328125,
+  "iou": {
+   "e1_unet_s1": 0.9102042132180549,
+   "e2_unet_s2": 0.9289141333413649,
+   "e3_unet_s1s2": 0.9332822604328254,
+   "e4_deeplab": 0.925636191038568,
+   "e5_segformer": 0.9308003286896084
+  }
+ },
+ {
+  "id": "Pakistan_528249",
+  "country": "Pakistan",
+  "has_s2": true,
+  "water_frac": 0.0,
+  "nodata_frac": 0.7063369750976562,
+  "iou": {
+   "e1_unet_s1": 0.0,
+   "e2_unet_s2": 0.0,
+   "e3_unet_s1s2": 0.0,
+   "e4_deeplab": 0.0,
+   "e5_segformer": 0.0
+  }
+ },
+ {
+  "id": "Pakistan_664885",
+  "country": "Pakistan",
+  "has_s2": true,
+  "water_frac": 0.009090423583984375,
+  "nodata_frac": 0.7214889526367188,
+  "iou": {
+   "e1_unet_s1": 0.20708801942372104,
+   "e2_unet_s2": 0.35303245722078924,
+   "e3_unet_s1s2": 0.3651383078932621,
+   "e4_deeplab": 0.3331754914782567,
+   "e5_segformer": 0.31120511688350283
+  }
+ },
+ {
+  "id": "Pakistan_849790",
+  "country": "Pakistan",
+  "has_s2": true,
+  "water_frac": 0.6557769775390625,
+  "nodata_frac": 0.018711090087890625,
+  "iou": {
+   "e1_unet_s1": 0.263068885724646,
+   "e2_unet_s2": 0.6759231125896678,
+   "e3_unet_s1s2": 0.6240943121079628,
+   "e4_deeplab": 0.5944614105998667,
+   "e5_segformer": 0.6679397797072953
+  }
+ },
+ {
+  "id": "Paraguay_271769",
+  "country": "Paraguay",
+  "has_s2": true,
+  "water_frac": 0.009967803955078125,
+  "nodata_frac": 0.0,
+  "iou": {
+   "e1_unet_s1": 0.061180888834717805,
+   "e2_unet_s2": 0.3077368478301725,
+   "e3_unet_s1s2": 0.4825365022666672,
+   "e4_deeplab": 0.33514450348451613,
+   "e5_segformer": 0.2982336255522555
+  }
+ },
+ {
+  "id": "Paraguay_280900",
+  "country": "Paraguay",
+  "has_s2": true,
+  "water_frac": 0.025119781494140625,
+  "nodata_frac": 7.62939453125e-06,
+  "iou": {
+   "e1_unet_s1": 0.37130222812770786,
+   "e2_unet_s2": 0.6145154914689547,
+   "e3_unet_s1s2": 0.6338977007827776,
+   "e4_deeplab": 0.542531987562329,
+   "e5_segformer": 0.6026069696684788
+  }
+ },
+ {
+  "id": "Paraguay_59731",
+  "country": "Paraguay",
+  "has_s2": true,
+  "water_frac": 0.01056671142578125,
+  "nodata_frac": 0.024749755859375,
+  "iou": {
+   "e1_unet_s1": 0.4930641257789143,
+   "e2_unet_s2": 0.6980308537154057,
+   "e3_unet_s1s2": 0.7297359020578907,
+   "e4_deeplab": 0.672972226413647,
+   "e5_segformer": 0.7205366050824931
+  }
+ },
+ {
+  "id": "Paraguay_683296",
+  "country": "Paraguay",
+  "has_s2": true,
+  "water_frac": 0.028263092041015625,
+  "nodata_frac": 0.00978851318359375,
+  "iou": {
+   "e1_unet_s1": 0.6122177805222985,
+   "e2_unet_s2": 0.7062954640851635,
+   "e3_unet_s1s2": 0.7153501766844516,
+   "e4_deeplab": 0.6874048379461501,
+   "e5_segformer": 0.6707917389836103
+  }
+ },
+ {
+  "id": "Paraguay_80102",
+  "country": "Paraguay",
+  "has_s2": true,
+  "water_frac": 8.392333984375e-05,
+  "nodata_frac": 3.814697265625e-06,
+  "iou": {
+   "e1_unet_s1": 0.0,
+   "e2_unet_s2": 0.0,
+   "e3_unet_s1s2": 0.0,
+   "e4_deeplab": 0.0,
+   "e5_segformer": 0.0
+  }
+ },
+ {
+  "id": "Paraguay_913449",
+  "country": "Paraguay",
+  "has_s2": true,
+  "water_frac": 0.021045684814453125,
+  "nodata_frac": 0.0,
+  "iou": {
+   "e1_unet_s1": 0.35492027333889586,
+   "e2_unet_s2": 0.022566567824629697,
+   "e3_unet_s1s2": 0.22755733253790766,
+   "e4_deeplab": 0.14023559683857334,
+   "e5_segformer": 0.2210074834000644
+  }
+ },
+ {
+  "id": "Somalia_699062",
+  "country": "Somalia",
+  "has_s2": true,
+  "water_frac": 0.01255035400390625,
+  "nodata_frac": 0.22481918334960938,
+  "iou": {
+   "e1_unet_s1": 0.10122502041507216,
+   "e2_unet_s2": 0.398382433328909,
+   "e3_unet_s1s2": 0.3155011628608123,
+   "e4_deeplab": 0.17314495054371815,
+   "e5_segformer": 0.4530701284217234
+  }
+ },
+ {
+  "id": "Spain_6860600",
+  "country": "Spain",
+  "has_s2": true,
+  "water_frac": 0.00093841552734375,
+  "nodata_frac": 0.000667572021484375,
+  "iou": {
+   "e1_unet_s1": 0.08351342503724324,
+   "e2_unet_s2": 0.40242969940583206,
+   "e3_unet_s1s2": 0.38052815220445274,
+   "e4_deeplab": 0.3043597888526815,
+   "e5_segformer": 0.3585136899135352
+  }
+ },
+ {
+  "id": "Sri-Lanka_1049830",
+  "country": "Sri-Lanka",
+  "has_s2": true,
+  "water_frac": 0.009830474853515625,
+  "nodata_frac": 0.2743186950683594,
+  "iou": {
+   "e1_unet_s1": 0.3206327269394445,
+   "e2_unet_s2": 0.4389664247614389,
+   "e3_unet_s1s2": 0.429273735400296,
+   "e4_deeplab": 0.34215242088202463,
+   "e5_segformer": 0.4212633219161004
+  }
+ },
+ {
+  "id": "USA_504150",
+  "country": "USA",
+  "has_s2": true,
+  "water_frac": 0.01244354248046875,
+  "nodata_frac": 6.866455078125e-05,
+  "iou": {
+   "e1_unet_s1": 0.34592821291677467,
+   "e2_unet_s2": 0.6658000891440835,
+   "e3_unet_s1s2": 0.6753879872944215,
+   "e4_deeplab": 0.5832871065716764,
+   "e5_segformer": 0.5509098106346246
+  }
+ },
+ {
+  "id": "USA_519181",
+  "country": "USA",
+  "has_s2": true,
+  "water_frac": 0.008209228515625,
+  "nodata_frac": 6.4849853515625e-05,
+  "iou": {
+   "e1_unet_s1": 0.255282614110308,
+   "e2_unet_s2": 0.5855315955142774,
+   "e3_unet_s1s2": 0.5712277124464396,
+   "e4_deeplab": 0.49485640374225337,
+   "e5_segformer": 0.510452195351265
+  }
+ },
+ {
+  "id": "USA_66511",
+  "country": "USA",
+  "has_s2": true,
+  "water_frac": 0.010402679443359375,
+  "nodata_frac": 3.0517578125e-05,
+  "iou": {
+   "e1_unet_s1": 0.14404232424373636,
+   "e2_unet_s2": 0.11148317040230282,
+   "e3_unet_s1s2": 0.08445476662285477,
+   "e4_deeplab": 0.07154577750590903,
+   "e5_segformer": 0.05877910557117453
+  }
+ },
+ {
+  "id": "USA_670826",
+  "country": "USA",
+  "has_s2": true,
+  "water_frac": 0.01148223876953125,
+  "nodata_frac": 4.57763671875e-05,
+  "iou": {
+   "e1_unet_s1": 0.09624479579111604,
+   "e2_unet_s2": 0.17562416517202142,
+   "e3_unet_s1s2": 0.1541185555820366,
+   "e4_deeplab": 0.12438788946180686,
+   "e5_segformer": 0.1258700232162139
+  }
+ },
+ {
+  "id": "USA_905409",
+  "country": "USA",
+  "has_s2": true,
+  "water_frac": 0.16962814331054688,
+  "nodata_frac": 0.000171661376953125,
+  "iou": {
+   "e1_unet_s1": 0.8930231501522,
+   "e2_unet_s2": 0.9454592431998364,
+   "e3_unet_s1s2": 0.9567973174585257,
+   "e4_deeplab": 0.9432714397562337,
+   "e5_segformer": 0.947217289624759
+  }
+ }
+]

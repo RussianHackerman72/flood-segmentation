@@ -1,0 +1,124 @@
+{
+  "event": "kalteng_2021",
+  "bbox": [
+    113.75,
+    -2.65,
+    114.2,
+    -2.2
+  ],
+  "crs": "EPSG:4326",
+  "scale_m": 10,
+  "crs_transform": [
+    8.983111749910169e-05,
+    0.0,
+    113.75,
+    0.0,
+    -8.983111749910169e-05,
+    -2.2
+  ],
+  "orbit": "DESCENDING",
+  "drive_folder": "flood-seg-kalteng-2021",
+  "created": "2026-12-07T12:25:28",
+  "dry_run": false,
+  "images": [
+    {
+      "file": "kalteng_2021_before_s1.tif",
+      "phase": "before",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-10-16T22:08",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 3,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalteng_2021_early_s1.tif",
+      "phase": "early",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-11-09T22:08",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 3,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalteng_2021_early_s2.tif",
+      "phase": "early",
+      "kind": "s2",
+      "task_id": null,
+      "acq_time": "2021-11-06T02:48",
+      "n_parts": 2,
+      "CLOUDY_PIXEL_PERCENTAGE": 38.1309,
+      "coverage": 1,
+      "aoi_cloud_frac": 0.18047480129369667
+    },
+    {
+      "file": "kalteng_2021_early_s2cloud.tif",
+      "phase": "early",
+      "kind": "s2cloud",
+      "task_id": null,
+      "acq_time": "2021-11-06T02:48"
+    },
+    {
+      "file": "kalteng_2021_during_s1.tif",
+      "phase": "during",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-11-21T22:08",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 3,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalteng_2021_during_s2.tif",
+      "phase": "during",
+      "kind": "s2",
+      "task_id": null,
+      "acq_time": "2021-11-21T02:48",
+      "n_parts": 2,
+      "CLOUDY_PIXEL_PERCENTAGE": 35.8088,
+      "coverage": 1,
+      "aoi_cloud_frac": 0.739830673495572
+    },
+    {
+      "file": "kalteng_2021_during_s2cloud.tif",
+      "phase": "during",
+      "kind": "s2cloud",
+      "task_id": null,
+      "acq_time": "2021-11-21T02:48"
+    },
+    {
+      "file": "kalteng_2021_receding_s1.tif",
+      "phase": "receding",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-12-03T22:07",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 3,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalteng_2021_after_s1.tif",
+      "phase": "after",
+      "kind": "s1",
+      "task_id": null,
+      "acq_time": "2021-12-27T22:07",
+      "n_parts": 2,
+      "relativeOrbitNumber_start": 3,
+      "platform_number": "A",
+      "coverage": 1
+    },
+    {
+      "file": "kalteng_2021_jrc.tif",
+      "phase": null,
+      "kind": "jrc",
+      "task_id": null,
+      "source": "JRC/GSW1_4/GlobalSurfaceWater",
+      "rule": "seasonality == 12"
+    }
+  ]
+}
